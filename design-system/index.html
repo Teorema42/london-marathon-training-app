@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaraTrainPlan Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@125,900&display=swap">
+<script>
+const TOKENS={"color": {"brand": {"accent": {"$value": "#EEF844", "$type": "color", "$description": "Signature neon yellow. Fills only, always with dark text on top."}, "alert": {"$value": "#FF4C58", "$type": "color", "$description": "Destructive actions and validation errors."}, "accent-hover": {"$value": "#DDE733", "$type": "color", "$description": "Defined in the original guidelines, not used in the app yet."}}, "light": {"page": {"$value": "#F4F4F0", "$type": "color", "$description": "App background (off-white)."}, "surface": {"$value": "#FFFFFF", "$type": "color", "$description": "Cards, sheets, list containers."}, "surface-2": {"$value": "#F3F4F6", "$type": "color", "$description": "Chips, inputs, circular buttons on a card."}, "session": {"$value": "#18191E", "$type": "color", "$description": "Dark session card on the light page."}, "session-chip": {"$value": "#24262B", "$type": "color", "$description": "Chips sitting on the dark session card."}, "text-primary": {"$value": "#111215", "$type": "color", "$description": "Headings and primary text."}, "text-body": {"$value": "#4B4E56", "$type": "color", "$description": "Long-form copy. 4.5:1 or better on surface."}, "text-secondary": {"$value": "#63666E", "$type": "color", "$description": "Sub-labels, authors, metadata."}, "text-muted": {"$value": "#8A8E99", "$type": "color", "$description": "Placeholders and labels on dark surfaces only."}, "text-on-accent": {"$value": "#111215", "$type": "color", "$description": "Text and icons on neon yellow. Never white."}, "text-on-session": {"$value": "#FFFFFF", "$type": "color", "$description": "Text on the dark session card."}, "track": {"$value": "#E6E6E0", "$type": "color", "$description": "Progress bar track."}, "border-subtle": {"$value": "rgba(0,0,0,0.05)", "$type": "color", "$description": "List dividers."}, "border-strong": {"$value": "#111215", "$type": "color", "$description": "Outlined pills and the checkbox ring."}, "glass": {"$value": "rgba(255,255,255,0.70)", "$type": "color", "$description": "Floating tab bar fill."}, "glass-border": {"$value": "rgba(255,255,255,0.30)", "$type": "color", "$description": "Floating tab bar edge."}}, "dark": {"page": {"$value": "#121212", "$type": "color", "$description": "App background (charcoal)."}, "surface": {"$value": "#1E1E1E", "$type": "color", "$description": "Cards, sheets, list containers."}, "surface-2": {"$value": "#2A2A2A", "$type": "color", "$description": "Chips, inputs, circular buttons on a card."}, "session": {"$value": "#2A2A2E", "$type": "color", "$description": "Session card, lifted above the dark page."}, "session-chip": {"$value": "#24262B", "$type": "color", "$description": "Chips sitting on the session card."}, "text-primary": {"$value": "#F4F4F0", "$type": "color", "$description": "Headings and primary text."}, "text-body": {"$value": "#C9CBD1", "$type": "color", "$description": "Long-form copy."}, "text-secondary": {"$value": "#A1A4AE", "$type": "color", "$description": "Sub-labels, authors, metadata."}, "text-muted": {"$value": "#8A8E99", "$type": "color", "$description": "Placeholders and labels on dark surfaces."}, "text-on-accent": {"$value": "#111215", "$type": "color", "$description": "Text and icons on neon yellow. Never white."}, "text-on-session": {"$value": "#FFFFFF", "$type": "color", "$description": "Text on the session card."}, "track": {"$value": "#33333A", "$type": "color", "$description": "Progress bar track."}, "border-subtle": {"$value": "rgba(255,255,255,0.09)", "$type": "color", "$description": "List dividers."}, "border-strong": {"$value": "#F4F4F0", "$type": "color", "$description": "Outlined pills and the checkbox ring."}, "glass": {"$value": "rgba(24,24,27,0.70)", "$type": "color", "$description": "Floating tab bar fill."}, "glass-border": {"$value": "rgba(255,255,255,0.10)", "$type": "color", "$description": "Floating tab bar edge."}}}, "typography": {"fontFamily": {"display": {"$value": "'SF Pro Expanded', Archivo, Inter, system-ui, sans-serif", "$type": "fontFamily", "$description": "20px and up. Archivo Expanded Black (width 125, weight 900) stands in for SF Pro Expanded Black."}, "body": {"$value": "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif", "$type": "fontFamily", "$description": "18px and below."}}, "scale": {"hero": {"$value": {"fontFamily": "{typography.fontFamily.display}", "fontSize": "64px", "lineHeight": "64px", "fontWeight": "900", "letterSpacing": "-0.05em"}, "$type": "typography", "$description": "Distance on the session card, run screen telemetry."}, "stat": {"$value": {"fontFamily": "{typography.fontFamily.display}", "fontSize": "48px", "lineHeight": "48px", "fontWeight": "900", "letterSpacing": "-0.05em"}, "$type": "typography", "$description": "Weekly km, completed km."}, "title-screen": {"$value": {"fontFamily": "{typography.fontFamily.display}", "fontSize": "32px", "lineHeight": "38px", "fontWeight": "900", "letterSpacing": "-0.025em"}, "$type": "typography", "$description": "Screen heading."}, "title": {"$value": {"fontFamily": "{typography.fontFamily.display}", "fontSize": "24px", "lineHeight": "30px", "fontWeight": "900", "letterSpacing": "-0.025em"}, "$type": "typography", "$description": "Session titles, card titles, sheet titles."}, "heading": {"$value": {"fontFamily": "{typography.fontFamily.body}", "fontSize": "18px", "lineHeight": "28px", "fontWeight": "600", "letterSpacing": "0"}, "$type": "typography", "$description": "Unit suffix, history run name."}, "day": {"$value": {"fontFamily": "{typography.fontFamily.body}", "fontSize": "16px", "lineHeight": "24px", "fontWeight": "700", "letterSpacing": "0"}, "$type": "typography", "$description": "Day number in the weekly list."}, "row-title": {"$value": {"fontFamily": "{typography.fontFamily.body}", "fontSize": "14px", "lineHeight": "18px", "fontWeight": "600", "letterSpacing": "0"}, "$type": "typography", "$description": "List row title."}, "button": {"$value": {"fontFamily": "{typography.fontFamily.body}", "fontSize": "14px", "lineHeight": "20px", "fontWeight": "700", "letterSpacing": "0"}, "$type": "typography", "$description": "Button labels."}, "body": {"$value": {"fontFamily": "{typography.fontFamily.body}", "fontSize": "13px", "lineHeight": "20px", "fontWeight": "400", "letterSpacing": "0"}, "$type": "typography", "$description": "Session notes, descriptions."}, "chip": {"$value": {"fontFamily": "{typography.fontFamily.body}", "fontSize": "12px", "lineHeight": "16px", "fontWeight": "500", "letterSpacing": "0"}, "$type": "typography", "$description": "Metric chips, row sub-text."}, "label": {"$value": {"fontFamily": "{typography.fontFamily.body}", "fontSize": "11px", "lineHeight": "16px", "fontWeight": "500", "letterSpacing": "0.08em", "textCase": "uppercase"}, "$type": "typography", "$description": "Eyebrows and field labels."}, "input": {"$value": {"fontFamily": "{typography.fontFamily.body}", "fontSize": "16px", "lineHeight": "24px", "fontWeight": "400", "letterSpacing": "0"}, "$type": "typography", "$description": "Inputs. 16px stops iOS zooming on focus."}}}, "spacing": {"xs": {"$value": "4px", "$type": "dimension"}, "sm": {"$value": "8px", "$type": "dimension"}, "md": {"$value": "12px", "$type": "dimension", "$description": "Gap between cards."}, "lg": {"$value": "16px", "$type": "dimension", "$description": "Floating nav side inset."}, "xl": {"$value": "20px", "$type": "dimension", "$description": "Screen padding and card padding."}, "2xl": {"$value": "24px", "$type": "dimension", "$description": "Session card padding."}}, "radius": {"pill": {"$value": "9999px", "$type": "dimension", "$description": "Buttons, chips, badges, tab bar."}, "card": {"$value": "28px", "$type": "dimension", "$description": "Cards and the top of bottom sheets."}, "input": {"$value": "16px", "$type": "dimension", "$description": "Inputs."}, "tile": {"$value": "12px", "$type": "dimension", "$description": "Exercise number tiles."}}, "size": {"touch-min": {"$value": "44px", "$type": "dimension", "$description": "Minimum interactive target."}, "button": {"$value": "48px", "$type": "dimension", "$description": "Primary and secondary buttons."}, "pill-sm": {"$value": "32px", "$type": "dimension", "$description": "View pill, checkbox. Hit area extended to 44px."}, "day-badge": {"$value": "36px", "$type": "dimension"}, "rpe-chip": {"$value": "44px", "$type": "dimension"}, "tab": {"$value": "56px", "$type": "dimension", "$description": "Tab bar item height."}, "icon": {"$value": "22px", "$type": "dimension", "$description": "Tab bar icons. Badge icons are 18px."}}, "shadow": {"glass-light": {"$value": "0 10px 36px rgba(17,18,21,0.16), inset 0 1px 0 rgba(255,255,255,0.70)", "$type": "shadow", "$description": "Floating tab bar, light mode."}, "glass-dark": {"$value": "0 10px 36px rgba(0,0,0,0.50), inset 0 1px 0 rgba(255,255,255,0.12)", "$type": "shadow", "$description": "Floating tab bar, dark mode."}, "accent-glow": {"$value": "0 0 16px rgba(238,248,68,0.25)", "$type": "shadow", "$description": "Primary button on the dark session card."}}, "blur": {"glass": {"$value": "blur(40px) saturate(1.8)", "$type": "other", "$description": "Backdrop filter for the tab bar."}}, "motion": {"easing": {"$value": [0.16, 1, 0.3, 1], "$type": "cubicBezier", "$description": "Ease-out spring. Sheets, accordions, press states."}, "duration": {"$value": "300ms", "$type": "duration"}, "press-scale": {"$value": "0.96", "$type": "number", "$description": "Buttons on press. Day badges use 0.95."}}};
+const ROOT=document.documentElement;
+function applyTheme(mode){
+  ROOT.setAttribute("data-theme",mode);
+  const set=(k,v)=>ROOT.style.setProperty("--"+k,v);
+  Object.entries(TOKENS.color.brand).forEach(([k,v])=>set(k,v.$value));
+  Object.entries(TOKENS.color[mode]).forEach(([k,v])=>set(k,v.$value));
+  set("tab-on",mode==="dark"?"rgba(255,255,255,0.14)":"rgba(0,0,0,0.08)");
+  set("glass-shadow",TOKENS.shadow["glass-"+mode].$value);
+  set("page-contrast",mode==="dark"?"#F4F4F0":"#111215");
+}
+const saved=localStorage.getItem("ds-theme");
+applyTheme(saved||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+</script>
+<style>
+:root{--display:'SF Pro Expanded',Archivo,Inter,system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--page);color:var(--text-primary);font:400 14px/20px Inter,system-ui,sans-serif;transition:background-color .3s,color .3s}
+button{font-family:inherit;cursor:pointer}
+.disp{font-family:var(--display);font-weight:900;font-stretch:125%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--page) 82%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--border-subtle)}
+header.top .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.logo{font:900 16px/1 var(--display);font-stretch:125%;white-space:nowrap}
+nav.links{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav.links a{color:var(--text-secondary);text-decoration:none;font-weight:500;font-size:13px;padding:8px 12px;border-radius:9999px;white-space:nowrap}
+nav.links a:hover{background:var(--surface-2);color:var(--text-primary)}
+.seg{display:flex;background:var(--surface-2);border-radius:9999px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--text-secondary);font:600 12px Inter;height:30px;padding:0 12px;border-radius:9999px}
+.seg button.on{background:var(--accent);color:var(--text-on-accent)}
+.hero{padding:56px 0 24px}
+.hero h1{margin:0;font:900 clamp(36px,7vw,64px)/1.05 var(--display);font-stretch:125%;letter-spacing:-.04em}
+.hero p{max-width:640px;color:var(--text-body);font-size:16px;line-height:26px;margin:16px 0 0}
+section{padding:48px 0 8px;border-top:1px solid var(--border-subtle);margin-top:32px}
+section h2{margin:0 0 6px;font:900 32px/38px var(--display);font-stretch:125%;letter-spacing:-.025em}
+section .intro{color:var(--text-body);max-width:680px;margin:0 0 24px;font-size:14px;line-height:22px}
+h3{margin:28px 0 12px;font:600 18px/28px Inter}
+.lbl{font:500 11px/16px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary)}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.card{background:var(--surface);border-radius:28px;padding:20px}
+.spec{background:var(--surface);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.spec .meta{color:var(--text-secondary);font-size:12px;line-height:18px;margin-top:auto}
+.spec .meta b{color:var(--text-primary)}
+table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:28px;overflow:hidden}
+th{text-align:left;font:500 11px/16px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary);padding:16px 20px 8px}
+td{padding:12px 20px;border-top:1px solid var(--border-subtle);vertical-align:middle;font-size:13px;line-height:18px}
+td small{display:block;color:var(--text-secondary);font-size:12px;margin-top:2px}
+.sw{display:inline-flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--text-primary);padding:0;font:500 12px/16px ui-monospace,Menlo,monospace}
+.sw i{width:36px;height:36px;border-radius:12px;border:1px solid var(--border-subtle);background-image:linear-gradient(45deg,#ccc 25%,transparent 25%,transparent 75%,#ccc 75%),linear-gradient(45deg,#ccc 25%,transparent 25%,transparent 75%,#ccc 75%);background-size:8px 8px;background-position:0 0,4px 4px;position:relative;overflow:hidden;flex:none}
+.sw i b{position:absolute;inset:0}
+.pass{background:var(--accent);color:var(--text-on-accent);border-radius:9999px;padding:3px 10px;font:700 11px Inter}
+.fail{background:var(--alert);color:#fff;border-radius:9999px;padding:3px 10px;font:700 11px Inter}
+.code{background:var(--session);color:#fff;border-radius:20px;padding:18px 20px;font:12px/18px ui-monospace,Menlo,monospace;white-space:pre;overflow:auto;max-height:260px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{height:48px;border:0;border-radius:9999px;background:var(--accent);color:var(--text-on-accent);font:700 14px/20px Inter;padding:0 22px;transition:transform .3s var(--ease)}
+.btn:active{transform:scale(.96)}
+.btn.glow{box-shadow:0 0 16px rgba(238,248,68,.25)}
+.btn.out{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+.btn.full{width:100%}
+.pill{position:relative;height:32px;padding:0 14px;border-radius:9999px;border:1px solid var(--border-strong);color:var(--text-primary);background:transparent;font:600 12px Inter;transition:transform .3s var(--ease)}
+.pill:active{transform:scale(.96)}
+.pill.acc{border-color:var(--accent);color:var(--accent)}
+.pill.dng{border-color:var(--alert);color:var(--alert)}
+.chip{display:inline-block;background:var(--surface-2);color:var(--text-body);border-radius:9999px;padding:6px 12px;font:500 12px/16px Inter}
+.chip.acc{background:var(--accent);color:var(--text-on-accent);font-weight:700}
+.chip.ses{background:var(--session-chip);color:#fff}
+.session{background:var(--session);color:#fff;border-radius:28px;padding:24px}
+.session .lbl{color:var(--text-muted)}
+.inp{width:100%;height:48px;border:0;border-radius:16px;background:var(--surface-2);padding:0 14px;font:400 16px Inter;color:var(--text-primary)}
+.inp:focus{outline:2px solid var(--accent)}
+.rpe{display:flex;flex-wrap:wrap;gap:8px}
+.rpe button{width:44px;height:44px;border-radius:50%;border:0;background:var(--surface-2);color:var(--text-primary);font:600 14px Inter}
+.rpe button.on{background:var(--accent);color:var(--text-on-accent)}
+.cb{width:32px;height:32px;border-radius:50%;border:2px solid var(--border-strong);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;padding:0;color:#111215}
+.cb svg{opacity:0}.cb.on{background:var(--accent)}.cb.on svg{opacity:1}.cb[disabled]{opacity:.3}
+.bar{height:10px;border-radius:9999px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--text-primary);border-radius:inherit;transition:width .3s var(--ease)}
+.badges{display:flex;gap:14px;flex-wrap:wrap}
+.badge{position:relative;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--text-on-accent);display:flex;align-items:center;justify-content:center;border:0;transition:transform .3s var(--ease)}
+.badge:active{transform:scale(.95)}
+.badge.rest{background:var(--surface-2);color:var(--text-primary)}
+.badge.today{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--border-strong)}
+.badge .tick{position:absolute;right:-4px;bottom:-4px;width:16px;height:16px;border-radius:50%;background:#111215;color:#EEF844;display:flex;align-items:center;justify-content:center}
+.accd{background:var(--surface);border-radius:28px;padding:20px}
+.acc-h{width:100%;display:flex;justify-content:space-between;align-items:flex-start;text-align:left;border:0;background:transparent;color:var(--text-primary);padding:0}
+.chev{width:44px;height:44px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex:none;color:var(--page-contrast)}
+.chev svg{transition:transform .3s var(--ease)}.accd.open .chev svg{transform:rotate(180deg)}
+.acc-b{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s var(--ease),visibility .3s}
+.accd.open .acc-b{grid-template-rows:1fr;visibility:visible}.acc-b>div{overflow:hidden}
+.stage{position:relative;height:340px;border-radius:28px;overflow:hidden;background:var(--page);border:1px solid var(--border-subtle)}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .3s}
+.stage.open .scrim{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:28px 28px 0 0;padding:20px 24px 24px;transform:translateY(100%);transition:transform .3s var(--ease)}
+.stage.open .sheet{transform:none}
+.glass-stage{border-radius:28px;padding:40px 16px;background:radial-gradient(circle at 20% 30%,#EEF844 0,transparent 40%),radial-gradient(circle at 80% 70%,#FF4C58 0,transparent 38%),linear-gradient(135deg,#6b7cff,#18191E)}
+.tabbar{display:flex;gap:4px;padding:6px;border-radius:9999px;background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(40px) saturate(1.8);-webkit-backdrop-filter:blur(40px) saturate(1.8);box-shadow:var(--glass-shadow);max-width:380px;margin:0 auto}
+.tab{flex:1;height:56px;border:0;border-radius:9999px;background:transparent;color:var(--text-secondary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:500 11px/13px Inter}
+.tab.on{background:var(--tab-on);color:var(--text-primary)}
+.tab .f{display:none}.tab.on .f{display:block}.tab.on .o{display:none}
+.yellow{background:var(--accent);color:var(--text-on-accent);border-radius:28px;padding:20px}
+.yellow .bar{background:rgba(0,0,0,.1)}.yellow .bar i{background:#111215}
+.circ{width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.1);color:#111215;display:flex;align-items:center;justify-content:center}
+.run{background:#121212;color:#fff;border-radius:28px;padding:28px 20px;text-align:center}
+.run .lbl{color:#fff}
+.bx{height:56px;width:56px;border-radius:16px;background:var(--accent);transition:transform .6s var(--ease)}
+.motionlane{background:var(--surface);border-radius:20px;padding:16px;overflow:hidden}
+.motionlane.go .bx{transform:translateX(min(70vw,640px))}
+.ruler{display:flex;flex-direction:column;gap:10px}
+.ruler div{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--text-secondary)}
+.ruler i{display:block;height:16px;background:var(--accent);border-radius:4px;border:1px solid var(--border-strong)}
+.rad{width:88px;height:88px;background:var(--accent);border:1px solid var(--border-strong)}
+.gap li{margin:6px 0}
+ul.clean{padding-left:18px;margin:0;color:var(--text-body)}
+footer{padding:56px 0 80px;color:var(--text-secondary);font-size:12px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo">MARATRAINPLAN</div>
+  <nav class="links"><a href="#foundations">Colour</a><a href="#type">Type</a><a href="#layout">Layout</a><a href="#elevation">Elevation</a><a href="#icons">Icons</a><a href="#components">Components</a><a href="#patterns">Patterns</a><a href="#a11y">Accessibility</a><a href="#use">Use it</a></nav>
+  <div class="seg" id="themeSeg"><button data-m="light">Light</button><button data-m="dark">Dark</button></div>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+  <div class="lbl">Design system v1.0 · London Marathon 2027</div>
+  <h1>MaraTrainPlan</h1>
+  <p>The visual language of a mobile-first marathon training PWA. High-contrast neon yellow on off-white or charcoal, expanded black display type for big numbers, Inter for everything else. Every value on this page is read from the same tokens file the app was built from, and every component is live.</p>
+  <div class="row" style="margin-top:20px"><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="tokens.json" download>Download tokens.json</a><button class="pill" id="cpCss">Copy CSS variables</button><button class="pill" id="cpTw">Copy Tailwind config</button></div>
+</div>
+
+<section id="principles">
+  <h2>Principles</h2>
+  <p class="intro">Five rules decide most design questions in the app.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
+    <div class="spec"><div class="disp" style="font-size:24px;line-height:30px">Big numbers lead</div><div class="meta">Distance, pace and week mileage are the hero. 20px and up uses the display face, everything smaller uses Inter.</div></div>
+    <div class="spec"><div class="disp" style="font-size:24px;line-height:30px">Yellow is a fill</div><div class="meta">Neon yellow is only ever a surface or an outline. Text on it is always <b>#111215</b>, never white. Yellow text appears only on dark surfaces.</div></div>
+    <div class="spec"><div class="disp" style="font-size:24px;line-height:30px">Thumb first</div><div class="meta">Every control has a 44px hit area, even when it looks 32px. Primary actions sit at the bottom.</div></div>
+    <div class="spec"><div class="disp" style="font-size:24px;line-height:30px">Light and dark pair</div><div class="meta">The app follows the phone. Dark mode swaps surfaces and text, and keeps yellow identical.</div></div>
+    <div class="spec"><div class="disp" style="font-size:24px;line-height:30px">One easing</div><div class="meta">Everything moves with the same 300ms ease-out spring, so motion feels like one system.</div></div>
+  </div>
+</section>
+
+<section id="foundations">
+  <h2>Colour</h2>
+  <p class="intro">Brand colours are fixed. Roles change between light and dark, so build with the role name, never the hex. Click any swatch to copy its value.</p>
+  <h3>Brand</h3><div class="grid g3" id="brandSw"></div>
+  <h3>Roles, light and dark</h3><table id="roleTable"><thead><tr><th>Role</th><th>Light</th><th>Dark</th><th>Use</th></tr></thead><tbody></tbody></table>
+  <h3>Contrast (WCAG)</h3><p class="intro">Computed live from the tokens. AA needs 4.5:1 for small text.</p>
+  <table id="contrast"><thead><tr><th>Pair</th><th>Light</th><th>Dark</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section id="type">
+  <h2>Typography</h2>
+  <p class="intro">Two families, split by size. <b>Archivo Expanded Black</b> (width 125, weight 900) for 20px and up, standing in for SF Pro Expanded Black, which cannot be shipped on the web. <b>Inter</b> for 18px and below. Type in the box to preview your own text.</p>
+  <div class="row" style="margin-bottom:16px"><input class="inp" id="sample" placeholder="Type to preview (e.g. Run 1: Easy Run)" style="max-width:420px"></div>
+  <div class="grid g2" id="typeGrid"></div>
+</section>
+
+<section id="layout">
+  <h2>Layout</h2>
+  <p class="intro">Spacing, radius and sizing tokens. The screen is a single 20px-padded column with 12px between cards.</p>
+  <div class="grid g2">
+    <div class="card"><div class="lbl" style="margin-bottom:12px">Spacing</div><div class="ruler" id="spacing"></div></div>
+    <div class="card"><div class="lbl" style="margin-bottom:12px">Radius</div><div class="row" id="radius" style="gap:16px;align-items:flex-end"></div></div>
+    <div class="card"><div class="lbl" style="margin-bottom:12px">Sizes</div><div class="ruler" id="sizes"></div></div>
+    <div class="card"><div class="lbl" style="margin-bottom:12px">Touch rules</div><ul class="clean"><li>Minimum target 44 by 44px.</li><li>Small controls (view pill, checkbox) are 32px and extend their hit area by 8px and 6px with an invisible pseudo element.</li><li>Inputs are 48px tall and 16px type, so iOS never zooms.</li><li>The floating tab bar sits 16px from the sides and above the home indicator.</li></ul></div>
+  </div>
+</section>
+
+<section id="elevation">
+  <h2>Elevation, glass and motion</h2>
+  <p class="intro">Most surfaces are flat. Depth comes from the floating glass tab bar and one yellow glow.</p>
+  <div class="glass-stage"><div class="tabbar" id="tabbarGlass">
+    <button class="tab on" data-i="0"></button><button class="tab" data-i="1"></button><button class="tab" data-i="2"></button><button class="tab" data-i="3"></button>
+  </div></div>
+  <div class="grid g2" style="margin-top:12px" id="shadows"></div>
+  <h3>Motion</h3>
+  <div class="motionlane" id="lane"><div class="bx"></div></div>
+  <div class="row" style="margin-top:12px"><button class="pill" id="replay">Replay</button><span class="lbl">cubic-bezier(0.16, 1, 0.3, 1) · 300ms for UI, 600ms here so you can see it</span></div>
+</section>
+
+<section id="icons">
+  <h2>Icons</h2>
+  <p class="intro">Hand-drawn 24px line icons, 2 to 2.2px stroke, round caps and joins. The tab bar switches from outline to filled when active.</p>
+  <div class="card"><div class="badges" id="iconRow"></div></div>
+</section>
+
+<section id="components">
+  <h2>Components</h2>
+  <p class="intro">Live and interactive. Press, tap and toggle them.</p>
+
+  <h3>Buttons and pills</h3>
+  <div class="grid g2">
+    <div class="session"><div class="lbl" style="margin-bottom:14px">On the session card</div><button class="btn glow full">Mark as done</button><div style="height:10px"></div><button class="btn out full">Skip or Move</button><div class="row" style="margin-top:14px"><button class="pill acc">view</button></div></div>
+    <div class="card"><div class="lbl" style="margin-bottom:14px">On surfaces</div><div class="row"><button class="btn">Save log</button><button class="pill">view</button><button class="pill">view all</button><button class="pill dng">Delete</button></div></div>
+  </div>
+
+  <h3>Chips</h3>
+  <div class="card row"><span class="chip">London</span><span class="chip">Week 1 · Base</span><span class="chip acc">152 days to go</span><span class="chip ses">PACE @ 6:05-6:15/km</span></div>
+
+  <h3>Session card</h3>
+  <div class="session" style="max-width:420px">
+    <div class="row" style="justify-content:space-between"><div class="lbl">Next run: Wed 6 Jan</div><button class="pill acc">view</button></div>
+    <div class="disp" style="font-size:24px;line-height:30px;letter-spacing:-.025em;margin-top:8px">Run 1: Easy Run</div>
+    <div style="display:flex;align-items:baseline;gap:6px;margin-top:12px"><span class="disp" style="font-size:64px;line-height:64px;letter-spacing:-.05em">7</span><span style="font:600 18px/28px Inter;color:var(--text-muted)">km</span></div>
+    <div style="font-size:13px;line-height:20px;margin-top:12px">7 km easy conversational pace (Z2)</div>
+    <div class="row" style="margin-top:14px"><span class="chip ses">PACE @ 6:05-6:15/km</span><span class="chip ses">London</span><span class="chip ses">Week 1 · Base</span></div>
+    <button class="btn glow full" style="margin-top:18px">Mark as done</button>
+  </div>
+
+  <h3>Week selector</h3>
+  <div class="yellow" style="max-width:420px">
+    <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><button class="circ" aria-label="Previous">‹</button><div style="text-align:center"><div class="disp" style="font-size:24px;line-height:30px;letter-spacing:-.025em">Week 1</div><div style="font:500 18px/24px Inter;text-transform:uppercase">4 Jan - 10 Jan</div></div><button class="circ" aria-label="Next">›</button></div>
+    <div style="display:flex;align-items:baseline;gap:6px;margin-top:8px"><span class="disp" style="font-size:48px;line-height:48px;letter-spacing:-.05em" id="wkKm">13</span><span style="font:600 18px/28px Inter">/ 32 km</span></div>
+    <div class="bar" style="margin-top:12px"><i id="wkBar" style="width:40%"></i></div>
+    <input type="range" min="0" max="100" value="40" id="wkRange" style="width:100%;margin-top:12px;accent-color:#111215" aria-label="Progress">
+  </div>
+
+  <h3>Day badges</h3>
+  <div class="card"><div class="badges" id="badgeRow"></div><div class="lbl" style="margin-top:14px">Run · Gym · Core and mobility · Rest · Completed (tick) · Today (ring)</div></div>
+
+  <h3>Inputs, effort chips and checkbox</h3>
+  <div class="grid g2">
+    <div class="card"><div class="lbl" style="margin-bottom:6px">Distance (km)</div><input class="inp" type="number" placeholder="7"><div class="lbl" style="margin:16px 0 8px">Perceived exertion (1-10)</div><div class="rpe" id="rpe"></div></div>
+    <div class="card"><div class="lbl" style="margin-bottom:12px">Checkbox</div><div class="row" style="gap:20px"><button class="cb" id="cb1" aria-label="Toggle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button><button class="cb on"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button><button class="cb" disabled></button></div><div class="lbl" style="margin-top:12px">Empty · Done · Disabled (skipped)</div></div>
+  </div>
+
+  <h3>Accordion</h3>
+  <div class="accd open" id="acc" style="max-width:420px"><button class="acc-h" aria-expanded="true"><div><div class="disp" style="font-size:24px;line-height:30px;letter-spacing:-.025em">Base</div><div style="font-size:13px;color:var(--text-secondary);margin-top:2px">Aerobic Base &amp; Building</div><div style="margin-top:8px"><span class="chip">135 km</span></div></div><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+    <div class="acc-b"><div><div style="padding-top:12px"><div style="display:flex;justify-content:space-between;font-weight:600;padding:10px 0;border-top:1px solid var(--border-subtle)"><span>Week 1</span><span>32 km</span></div><div style="display:flex;justify-content:space-between;font-weight:600;padding:10px 0;border-top:1px solid var(--border-subtle)"><span>Week 2</span><span>36 km</span></div></div></div></div></div>
+
+  <h3>Bottom sheet</h3>
+  <div class="stage" id="stage"><div style="padding:20px"><button class="btn" id="openSheet">Open sheet</button></div><div class="scrim" id="scrim"></div>
+    <div class="sheet"><div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div><div class="lbl">Wed 6 Jan · Week 1</div><div class="disp" style="font-size:24px;line-height:30px;letter-spacing:-.025em;margin-top:6px">Run 1: Easy Run</div></div><button class="chev" id="closeSheet" aria-label="Close" style="border:0;font-size:18px;color:var(--text-primary)">✕</button></div>
+    <div style="margin-top:16px"><div class="lbl">Target distance</div><div style="font:600 18px/28px Inter">7 km</div></div></div></div>
+
+  <h3>Floating tab bar</h3>
+  <div class="glass-stage"><div class="tabbar" id="tabbar">
+    <button class="tab on" data-i="0"></button><button class="tab" data-i="1"></button><button class="tab" data-i="2"></button><button class="tab" data-i="3"></button></div></div>
+
+  <h3>Run telemetry</h3>
+  <div class="run" style="max-width:420px"><div class="lbl">Estimated duration:</div><div class="disp" style="font-size:64px;line-height:1;color:#EEF844;margin:10px 0 24px">42:35</div><div class="lbl">Distance:</div><div class="disp" style="font-size:64px;line-height:1;margin:10px 0 24px">7km</div><div class="lbl">Pace range:</div><div class="disp" style="font-size:64px;line-height:1.1;color:#EEF844;margin-top:10px">6:05<br>6:15</div></div>
+</section>
+
+<section id="patterns">
+  <h2>Screen patterns</h2>
+  <p class="intro">How the components assemble into the app's screens.</p>
+  <table><thead><tr><th>Screen</th><th>Structure</th></tr></thead><tbody>
+    <tr><td><b>Overview</b></td><td>Title with countdown chip, optional backup banner, optional race-week card, mini-week strip, dark Next Run session card, log form.</td></tr>
+    <tr><td><b>Weekly training plan</b></td><td>Yellow week selector with arrows, day-by-day list with view pill and checkbox, per-week calendar card.</td></tr>
+    <tr><td><b>Full plan</b></td><td>Yellow recap card in three rows, four phase accordions with weekly km bars and long-run highlights.</td></tr>
+    <tr><td><b>History</b></td><td>Completed km, collapsible Race day plan, Backup, then logged runs with Edit and Delete.</td></tr>
+    <tr><td><b>Run workout</b></td><td>Charcoal screen, round back button, centred hero numbers, skip or move panel, log form, sticky Mark as done.</td></tr>
+    <tr><td><b>Gym workout</b></td><td>Page-colour screen, numbered exercise list on a surface card, sticky Mark as done.</td></tr>
+  </tbody></table>
+</section>
+
+<section id="a11y">
+  <h2>Accessibility and known gaps</h2>
+  <p class="intro">What the system guarantees, and where it falls short today.</p>
+  <div class="grid g2">
+    <div class="card"><div class="lbl" style="margin-bottom:10px">Rules</div><ul class="clean"><li>Text on yellow is always dark.</li><li>Body copy needs 4.5:1 on its surface.</li><li>All controls are at least 44px to hit.</li><li>Icon-only buttons carry an aria-label.</li><li>The app follows the system light or dark setting.</li></ul></div>
+    <div class="card"><div class="lbl" style="margin-bottom:10px">Known gaps</div><ul class="clean"><li><b>Muted text</b> (#8A8E99) fails AA on white (3.3:1) and on the dark-mode session card (4.4:1). It is used for placeholders and small labels on dark surfaces.</li><li><b>Focus ring</b> is neon yellow, which is weak on light surfaces.</li><li><b>Reduced motion</b> is not handled yet.</li><li><b>Dark mode</b> is currently CSS overrides on a text-ink class that is also used on yellow. Semantic tokens would remove this.</li><li><b>Accent hover</b> token exists but is unused.</li><li><b>Display font</b> is Archivo, not SF Pro Expanded.</li></ul></div>
+  </div>
+</section>
+
+<section id="use">
+  <h2>Use the tokens</h2>
+  <p class="intro">The JSON follows the W3C design tokens format (<code>$value</code>, <code>$type</code>), so Tokens Studio and Style Dictionary can read it. In Figma, open Tokens Studio, choose Import, pick tokens.json, and map the <b>light</b> and <b>dark</b> groups to two themes.</p>
+  <div class="grid g2"><div><div class="lbl" style="margin-bottom:8px">CSS variables</div><pre class="code" id="cssOut"></pre></div><div><div class="lbl" style="margin-bottom:8px">Tailwind config</div><pre class="code" id="twOut"></pre></div></div>
+</section>
+<footer>MaraTrainPlan design system v1.0. Designed by Matteo Reggi, built with Claude.</footer>
+</main>
+
+<script>
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const copy=t=>{try{navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}};
+const toast=(el,msg)=>{const o=el.textContent;el.textContent=msg;setTimeout(()=>el.textContent=o,1100)};
+const mk=(p,d,x="")=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ${x}>${p}</svg>`;
+const ICON={
+ run:'<path d="M2 18v-4l4-2 3 2h3l2-3 4 4 4 1v2z" fill="currentColor"/>',
+ gym:'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11" stroke-width="2.6"/>',
+ yoga:'<circle cx="12" cy="4.5" r="2" fill="currentColor"/><path d="M12 8v6M6 10l6-2 6 2M12 14l-4 6M12 14l4 6"/>',
+ rest:'<path d="M4 9h13v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M17 10h1.5a2 2 0 0 1 0 4H17"/><path d="M8 3v2M12 3v2"/>',
+ check:'<path d="M5 12l5 5 9-10"/>'};
+const NAV=[["Overview",'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>','<path fill="currentColor" d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],
+ ["Weekly",'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>','<rect x="3" y="5" width="18" height="16" rx="2" fill="currentColor"/><path d="M3 10h18" style="stroke:var(--surface)"/><path d="M8 3v4M16 3v4"/>'],
+ ["Plan",'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>','<path d="M3 17l6-6 4 4 8-8" stroke-width="3"/><path d="M15 7h6v6z" fill="currentColor"/>'],
+ ["History",'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','<circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M12 7v5l3 2" style="stroke:var(--surface)"/>']];
+const val=(m,n)=>n.startsWith("brand.")?TOKENS.color.brand[n.slice(6)].$value:TOKENS.color[m][n].$value;
+function lum(h){const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const sw=(hex,label)=>`<button class="sw" data-copy="${hex}"><i><b style="background:${hex}"></b></i><span>${label||hex}</span></button>`;
+function render(){
+ $("#brandSw").innerHTML=Object.entries(TOKENS.color.brand).map(([k,v])=>`<div class="card" style="padding:16px">${sw(v.$value,k+" "+v.$value)}<div style="color:var(--text-secondary);font-size:12px;margin-top:8px">${v.$description}</div></div>`).join("");
+ $("#roleTable tbody").innerHTML=Object.keys(TOKENS.color.light).map(k=>`<tr><td><b>${k}</b></td><td>${sw(TOKENS.color.light[k].$value)}</td><td>${sw(TOKENS.color.dark[k].$value)}</td><td>${TOKENS.color.light[k].$description}</td></tr>`).join("");
+ const pairs=[["text-primary","page"],["text-primary","surface"],["text-body","surface"],["text-secondary","surface"],["text-secondary","page"],["text-muted","surface"],["text-muted","session"],["text-on-accent","brand.accent"],["text-on-session","session"],["brand.accent","session"]];
+ $("#contrast tbody").innerHTML=pairs.map(([f,b])=>{const cell=m=>{const r=ratio(val(m,f),val(m,b));return `<span class="${r>=4.5?"pass":"fail"}">${r.toFixed(1)}:1 ${r>=4.5?"AA":"Fail"}</span>`};return `<tr><td><b>${f.replace("brand.","")}</b> on ${b.replace("brand.","")}</td><td>${cell("light")}</td><td>${cell("dark")}</td></tr>`}).join("");
+ const sample={hero:"7 km",stat:"32 km","title-screen":"Overview",title:"Run 1: Easy Run",heading:"Distance",day:"Wed 6",["row-title"]:"Gym: Upper Body",button:"Mark as done",body:"7 km easy conversational pace (Z2)",chip:"Adidas EVO SL",label:"Distance (km)",input:"7.5"};
+ const custom=$("#sample").value;
+ $("#typeGrid").innerHTML=Object.entries(TOKENS.typography.scale).map(([k,t])=>{const v=t.$value,disp=v.fontFamily.includes("display"),txt=custom||sample[k];return `<div class="spec"><div style="font-family:${disp?TOKENS.typography.fontFamily.display.$value:TOKENS.typography.fontFamily.body.$value};font-size:${v.fontSize};line-height:${v.lineHeight};font-weight:${v.fontWeight};letter-spacing:${v.letterSpacing};${disp?"font-stretch:125%;":""}${v.textCase?"text-transform:uppercase;":""}overflow-wrap:anywhere">${txt}</div><div class="meta"><b>${k}</b> · ${v.fontSize} / ${v.lineHeight} · ${v.fontWeight} · ${v.letterSpacing} · ${disp?"Display":"Inter"}<br>${t.$description}</div></div>`}).join("");
+ const ruler=(o,key)=>Object.entries(o).map(([k,v])=>`<div><i style="width:${v.$value}"></i><span><b style="color:var(--text-primary)">${k}</b> ${v.$value}${v.$description?" · "+v.$description:""}</span></div>`).join("");
+ $("#spacing").innerHTML=ruler(TOKENS.spacing);
+ $("#sizes").innerHTML=ruler(TOKENS.size);
+ $("#radius").innerHTML=Object.entries(TOKENS.radius).map(([k,v])=>`<div style="text-align:center;font-size:12px;color:var(--text-secondary)"><div class="rad" style="border-radius:${v.$value}"></div><b style="color:var(--text-primary)">${k}</b><br>${v.$value}</div>`).join("");
+ $("#shadows").innerHTML=Object.entries(TOKENS.shadow).map(([k,v])=>`<div class="spec"><div style="height:44px;border-radius:9999px;background:var(--surface-2);box-shadow:${v.$value}"></div><div class="meta"><b>${k}</b><br>${v.$value}<br>${v.$description}</div></div>`).join("");
+ $("#iconRow").innerHTML=[["run","Run"],["gym","Gym"],["yoga","Core / mobility"],["rest","Rest"]].map(([k,n])=>`<div style="text-align:center;width:96px"><div class="badge" style="margin:0 auto 8px">${mk(ICON[k]).replace('width="22" height="22"','width="18" height="18"')}</div><div class="lbl">${n}</div></div>`).join("")+NAV.map(n=>`<div style="text-align:center;width:96px"><div class="row" style="justify-content:center;gap:6px;flex-wrap:nowrap">${mk(n[1])}${mk(n[2])}</div><div class="lbl" style="margin-top:8px">${n[0]}</div></div>`).join("");
+ const bd=(k,x="",tick="")=>`<button class="badge ${k==="rest"?"rest":""} ${x}">${mk(ICON[k]).replace('width="22" height="22"','width="18" height="18"')}${tick?`<span class="tick">${mk(ICON.check,0).replace('width="22" height="22"','width="10" height="10"').replace('stroke-width="2.2"','stroke-width="4"')}</span>`:""}</button>`;
+ $("#badgeRow").innerHTML=bd("run")+bd("gym")+bd("yoga")+bd("rest")+bd("run","","t")+bd("run","today");
+ $("#rpe").innerHTML=[1,2,3,4,5,6,7,8,9,10].map(n=>`<button class="${n===6?"on":""}">${n}</button>`).join("");
+ const tabHtml=b=>$$(".tab",b).forEach((t,i)=>t.innerHTML=`<span class="o">${mk(NAV[i][1])}</span><span class="f">${mk(NAV[i][2])}</span><span>${NAV[i][0]}</span>`);
+ tabHtml($("#tabbar"));tabHtml($("#tabbarGlass"));
+}
+function css(){
+ const v=(o,p)=>Object.entries(o).map(([k,t])=>`  --${p}-${k}: ${t.$value};`).join("\n");
+ const dim=(o,p)=>Object.entries(o).map(([k,t])=>`  --${p}-${k}: ${t.$value};`).join("\n");
+ return `:root {\n${v(TOKENS.color.brand,"color")}\n${v(TOKENS.color.light,"color")}\n${dim(TOKENS.spacing,"space")}\n${dim(TOKENS.radius,"radius")}\n${dim(TOKENS.size,"size")}\n  --ease: cubic-bezier(0.16, 1, 0.3, 1);\n  --duration: 300ms;\n}\n\n[data-theme="dark"] {\n${v(TOKENS.color.dark,"color")}\n}`;
+}
+function tw(){
+ const col=Object.keys(TOKENS.color.light).map(k=>`      '${k}': 'var(--color-${k})'`).join(",\n");
+ const r=Object.entries(TOKENS.radius).map(([k,t])=>`      '${k}': '${t.$value}'`).join(",\n");
+ return `// tailwind.config.js (use with the CSS variables above)\nmodule.exports = {\n  theme: { extend: {\n    colors: {\n      accent: '${TOKENS.color.brand.accent.$value}',\n      alert: '${TOKENS.color.brand.alert.$value}',\n${col}\n    },\n    borderRadius: {\n${r}\n    },\n    fontFamily: {\n      sans: ['Inter', 'system-ui', 'sans-serif'],\n      display: ['Archivo', 'Inter', 'system-ui', 'sans-serif']\n    }\n  } }\n};`;
+}
+render();$("#cssOut").textContent=css();$("#twOut").textContent=tw();
+$$("#themeSeg button").forEach(b=>{b.classList.toggle("on",b.dataset.m===ROOT.dataset.theme);b.onclick=()=>{localStorage.setItem("ds-theme",b.dataset.m);applyTheme(b.dataset.m);$$("#themeSeg button").forEach(x=>x.classList.toggle("on",x===b));render();}});
+document.addEventListener("click",e=>{
+ const s=e.target.closest("[data-copy]");if(s){copy(s.dataset.copy);toast(s.querySelector("span"),"Copied")}
+ const rp=e.target.closest(".rpe button");if(rp){$$(".rpe button").forEach(x=>x.classList.toggle("on",x===rp))}
+ const tb=e.target.closest(".tab");if(tb){$$(".tab",tb.parentElement).forEach(x=>x.classList.toggle("on",x===tb))}
+ const bg=e.target.closest(".badges .badge");if(bg&&!bg.querySelector(".tick")){}
+});
+$("#sample").oninput=render;
+$("#cpCss").onclick=e=>{copy(css());toast(e.target,"Copied")};$("#cpTw").onclick=e=>{copy(tw());toast(e.target,"Copied")};
+$("#cb1").onclick=e=>e.currentTarget.classList.toggle("on");
+$(".acc-h").onclick=()=>{const a=$("#acc");a.classList.toggle("open");$(".acc-h").setAttribute("aria-expanded",a.classList.contains("open"))};
+$("#openSheet").onclick=()=>$("#stage").classList.add("open");$("#scrim").onclick=$("#closeSheet").onclick=()=>$("#stage").classList.remove("open");
+$("#replay").onclick=()=>{const l=$("#lane");l.classList.remove("go");void l.offsetWidth;l.classList.add("go")};
+$("#wkRange").oninput=e=>{$("#wkBar").style.width=e.target.value+"%";$("#wkKm").textContent=Math.round(32*e.target.value/100)};
+</script>
+</body>
+</html>
