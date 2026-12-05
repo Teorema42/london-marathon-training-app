@@ -7,16 +7,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@125,900&display=swap">
 <script>
-const TOKENS={"color": {"brand": {"accent": {"$value": "#EEF844", "$type": "color", "$description": "Signature neon yellow. Fills only, always with dark text on top."}, "alert": {"$value": "#FF4C58", "$type": "color", "$description": "Destructive actions and validation errors."}, "accent-hover": {"$value": "#DDE733", "$type": "color", "$description": "Defined in the original guidelines, not used in the app yet."}}, "light": {"page": {"$value": "#F4F4F0", "$type": "color", "$description": "App background (off-white)."}, "surface": {"$value": "#FFFFFF", "$type": "color", "$description": "Cards, sheets, list containers."}, "surface-2": {"$value": "#F3F4F6", "$type": "color", "$description": "Chips, inputs, circular buttons on a card."}, "session": {"$value": "#18191E", "$type": "color", "$description": "Dark session card on the light page."}, "session-chip": {"$value": "#24262B", "$type": "color", "$description": "Chips sitting on the dark session card."}, "text-primary": {"$value": "#111215", "$type": "color", "$description": "Headings and primary text."}, "text-body": {"$value": "#4B4E56", "$type": "color", "$description": "Long-form copy. 4.5:1 or better on surface."}, "text-secondary": {"$value": "#63666E", "$type": "color", "$description": "Sub-labels, authors, metadata."}, "text-muted": {"$value": "#8A8E99", "$type": "color", "$description": "Placeholders and labels on dark surfaces only."}, "text-on-accent": {"$value": "#111215", "$type": "color", "$description": "Text and icons on neon yellow. Never white."}, "text-on-session": {"$value": "#FFFFFF", "$type": "color", "$description": "Text on the dark session card."}, "track": {"$value": "#E6E6E0", "$type": "color", "$description": "Progress bar track."}, "border-subtle": {"$value": "rgba(0,0,0,0.05)", "$type": "color", "$description": "List dividers."}, "border-strong": {"$value": "#111215", "$type": "color", "$description": "Outlined pills and the checkbox ring."}, "glass": {"$value": "rgba(255,255,255,0.70)", "$type": "color", "$description": "Floating tab bar fill."}, "glass-border": {"$value": "rgba(255,255,255,0.30)", "$type": "color", "$description": "Floating tab bar edge."}}, "dark": {"page": {"$value": "#121212", "$type": "color", "$description": "App background (charcoal)."}, "surface": {"$value": "#1E1E1E", "$type": "color", "$description": "Cards, sheets, list containers."}, "surface-2": {"$value": "#2A2A2A", "$type": "color", "$description": "Chips, inputs, circular buttons on a card."}, "session": {"$value": "#2A2A2E", "$type": "color", "$description": "Session card, lifted above the dark page."}, "session-chip": {"$value": "#24262B", "$type": "color", "$description": "Chips sitting on the session card."}, "text-primary": {"$value": "#F4F4F0", "$type": "color", "$description": "Headings and primary text."}, "text-body": {"$value": "#C9CBD1", "$type": "color", "$description": "Long-form copy."}, "text-secondary": {"$value": "#A1A4AE", "$type": "color", "$description": "Sub-labels, authors, metadata."}, "text-muted": {"$value": "#8A8E99", "$type": "color", "$description": "Placeholders and labels on dark surfaces."}, "text-on-accent": {"$value": "#111215", "$type": "color", "$description": "Text and icons on neon yellow. Never white."}, "text-on-session": {"$value": "#FFFFFF", "$type": "color", "$description": "Text on the session card."}, "track": {"$value": "#33333A", "$type": "color", "$description": "Progress bar track."}, "border-subtle": {"$value": "rgba(255,255,255,0.09)", "$type": "color", "$description": "List dividers."}, "border-strong": {"$value": "#F4F4F0", "$type": "color", "$description": "Outlined pills and the checkbox ring."}, "glass": {"$value": "rgba(24,24,27,0.70)", "$type": "color", "$description": "Floating tab bar fill."}, "glass-border": {"$value": "rgba(255,255,255,0.10)", "$type": "color", "$description": "Floating tab bar edge."}}}, "typography": {"fontFamily": {"display": {"$value": "'SF Pro Expanded', Archivo, Inter, system-ui, sans-serif", "$type": "fontFamily", "$description": "20px and up. Archivo Expanded Black (width 125, weight 900) stands in for SF Pro Expanded Black."}, "body": {"$value": "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif", "$type": "fontFamily", "$description": "18px and below."}}, "scale": {"hero": {"$value": {"fontFamily": "{typography.fontFamily.display}", "fontSize": "64px", "lineHeight": "64px", "fontWeight": "900", "letterSpacing": "-0.05em"}, "$type": "typography", "$description": "Distance on the session card, run screen telemetry."}, "stat": {"$value": {"fontFamily": "{typography.fontFamily.display}", "fontSize": "48px", "lineHeight": "48px", "fontWeight": "900", "letterSpacing": "-0.05em"}, "$type": "typography", "$description": "Weekly km, completed km."}, "title-screen": {"$value": {"fontFamily": "{typography.fontFamily.display}", "fontSize": "32px", "lineHeight": "38px", "fontWeight": "900", "letterSpacing": "-0.025em"}, "$type": "typography", "$description": "Screen heading."}, "title": {"$value": {"fontFamily": "{typography.fontFamily.display}", "fontSize": "24px", "lineHeight": "30px", "fontWeight": "900", "letterSpacing": "-0.025em"}, "$type": "typography", "$description": "Session titles, card titles, sheet titles."}, "heading": {"$value": {"fontFamily": "{typography.fontFamily.body}", "fontSize": "18px", "lineHeight": "28px", "fontWeight": "600", "letterSpacing": "0"}, "$type": "typography", "$description": "Unit suffix, history run name."}, "day": {"$value": {"fontFamily": "{typography.fontFamily.body}", "fontSize": "16px", "lineHeight": "24px", "fontWeight": "700", "letterSpacing": "0"}, "$type": "typography", "$description": "Day number in the weekly list."}, "row-title": {"$value": {"fontFamily": "{typography.fontFamily.body}", "fontSize": "14px", "lineHeight": "18px", "fontWeight": "600", "letterSpacing": "0"}, "$type": "typography", "$description": "List row title."}, "button": {"$value": {"fontFamily": "{typography.fontFamily.body}", "fontSize": "14px", "lineHeight": "20px", "fontWeight": "700", "letterSpacing": "0"}, "$type": "typography", "$description": "Button labels."}, "body": {"$value": {"fontFamily": "{typography.fontFamily.body}", "fontSize": "13px", "lineHeight": "20px", "fontWeight": "400", "letterSpacing": "0"}, "$type": "typography", "$description": "Session notes, descriptions."}, "chip": {"$value": {"fontFamily": "{typography.fontFamily.body}", "fontSize": "12px", "lineHeight": "16px", "fontWeight": "500", "letterSpacing": "0"}, "$type": "typography", "$description": "Metric chips, row sub-text."}, "label": {"$value": {"fontFamily": "{typography.fontFamily.body}", "fontSize": "11px", "lineHeight": "16px", "fontWeight": "500", "letterSpacing": "0.08em", "textCase": "uppercase"}, "$type": "typography", "$description": "Eyebrows and field labels."}, "input": {"$value": {"fontFamily": "{typography.fontFamily.body}", "fontSize": "16px", "lineHeight": "24px", "fontWeight": "400", "letterSpacing": "0"}, "$type": "typography", "$description": "Inputs. 16px stops iOS zooming on focus."}}}, "spacing": {"xs": {"$value": "4px", "$type": "dimension"}, "sm": {"$value": "8px", "$type": "dimension"}, "md": {"$value": "12px", "$type": "dimension", "$description": "Gap between cards."}, "lg": {"$value": "16px", "$type": "dimension", "$description": "Floating nav side inset."}, "xl": {"$value": "20px", "$type": "dimension", "$description": "Screen padding and card padding."}, "2xl": {"$value": "24px", "$type": "dimension", "$description": "Session card padding."}}, "radius": {"pill": {"$value": "9999px", "$type": "dimension", "$description": "Buttons, chips, badges, tab bar."}, "card": {"$value": "28px", "$type": "dimension", "$description": "Cards and the top of bottom sheets."}, "input": {"$value": "16px", "$type": "dimension", "$description": "Inputs."}, "tile": {"$value": "12px", "$type": "dimension", "$description": "Exercise number tiles."}}, "size": {"touch-min": {"$value": "44px", "$type": "dimension", "$description": "Minimum interactive target."}, "button": {"$value": "48px", "$type": "dimension", "$description": "Primary and secondary buttons."}, "pill-sm": {"$value": "32px", "$type": "dimension", "$description": "View pill, checkbox. Hit area extended to 44px."}, "day-badge": {"$value": "36px", "$type": "dimension"}, "rpe-chip": {"$value": "44px", "$type": "dimension"}, "tab": {"$value": "56px", "$type": "dimension", "$description": "Tab bar item height."}, "icon": {"$value": "22px", "$type": "dimension", "$description": "Tab bar icons. Badge icons are 18px."}}, "shadow": {"glass-light": {"$value": "0 10px 36px rgba(17,18,21,0.16), inset 0 1px 0 rgba(255,255,255,0.70)", "$type": "shadow", "$description": "Floating tab bar, light mode."}, "glass-dark": {"$value": "0 10px 36px rgba(0,0,0,0.50), inset 0 1px 0 rgba(255,255,255,0.12)", "$type": "shadow", "$description": "Floating tab bar, dark mode."}, "accent-glow": {"$value": "0 0 16px rgba(238,248,68,0.25)", "$type": "shadow", "$description": "Primary button on the dark session card."}}, "blur": {"glass": {"$value": "blur(40px) saturate(1.8)", "$type": "other", "$description": "Backdrop filter for the tab bar."}}, "motion": {"easing": {"$value": [0.16, 1, 0.3, 1], "$type": "cubicBezier", "$description": "Ease-out spring. Sheets, accordions, press states."}, "duration": {"$value": "300ms", "$type": "duration"}, "press-scale": {"$value": "0.96", "$type": "number", "$description": "Buttons on press. Day badges use 0.95."}}};
+const DS={"prim": {"neutral": [{"n": "neutral.0", "v": "#FFFFFF", "d": "Card surface (light)"}, {"n": "neutral.50", "v": "#F4F4F0", "d": "Page background (light), text (dark)"}, {"n": "neutral.100", "v": "#F3F4F6", "d": "Chips and inputs (light)"}, {"n": "neutral.200", "v": "#E6E6E0", "d": "Progress track (light)"}, {"n": "neutral.300", "v": "#C9CBD1", "d": "Body text (dark)"}, {"n": "neutral.400", "v": "#A1A4AE", "d": "Secondary text (dark)"}, {"n": "neutral.500", "v": "#8A8E99", "d": "Placeholder and muted labels"}, {"n": "neutral.600", "v": "#63666E", "d": "Secondary text (light)"}, {"n": "neutral.700", "v": "#4B4E56", "d": "Body text (light)"}, {"n": "neutral.750", "v": "#33333A", "d": "Progress track (dark)"}, {"n": "neutral.800", "v": "#2A2A2E", "d": "Session card (dark), chips (dark). Merges #2A2A2A and #2A2A2E."}, {"n": "neutral.825", "v": "#24262B", "d": "Chips on session card"}, {"n": "neutral.850", "v": "#1E1E1E", "d": "Card surface (dark)"}, {"n": "neutral.900", "v": "#18191E", "d": "Session card (light), dark glass. Merges #18191E and #18181B."}, {"n": "neutral.950", "v": "#121212", "d": "Page background (dark)"}, {"n": "neutral.1000", "v": "#111215", "d": "Primary text (light), text on yellow"}], "yellow": [{"n": "yellow.500", "v": "#EEF844", "d": "Brand accent"}, {"n": "yellow.600", "v": "#DDE733", "d": "Accent hover (defined, unused in app)"}], "red": [{"n": "red.500", "v": "#FF4C58", "d": "Alert and destructive"}]}, "dims": {"space": [{"n": "space.050", "v": "4px", "d": "xs"}, {"n": "space.100", "v": "8px", "d": "sm"}, {"n": "space.150", "v": "12px", "d": "Gap between cards"}, {"n": "space.200", "v": "16px", "d": "Floating nav inset"}, {"n": "space.250", "v": "20px", "d": "Screen and card padding"}, {"n": "space.300", "v": "24px", "d": "Session card padding"}], "radius": [{"n": "radius.small", "v": "12px", "d": "Exercise tiles"}, {"n": "radius.medium", "v": "16px", "d": "Inputs"}, {"n": "radius.large", "v": "28px", "d": "Cards, top of sheets"}, {"n": "radius.full", "v": "9999px", "d": "Pills, chips, badges"}], "size": [{"n": "size.touch.min", "v": "44px", "d": "Minimum interactive target"}, {"n": "size.control.large", "v": "48px", "d": "Buttons"}, {"n": "size.control.small", "v": "32px", "d": "View pill, checkbox. Hit area extended to 44px."}, {"n": "size.badge", "v": "36px", "d": "Day badge"}, {"n": "size.tab", "v": "56px", "d": "Tab bar item"}, {"n": "size.icon", "v": "22px", "d": "Tab bar icons"}]}, "fx": {"motion": [{"n": "motion.easing.spring", "v": "0.16, 1, 0.3, 1", "d": "Ease-out spring for sheets, accordions, presses"}, {"n": "motion.duration.base", "v": "300ms", "d": "Base duration"}, {"n": "motion.scale.press", "v": "0.96", "d": "Press scale. Day badges use 0.95."}], "elevation": [{"n": "elevation.floating.light", "v": "0 10px 36px rgba(17,18,21,0.16), inset 0 1px 0 rgba(255,255,255,0.70)", "t": "shadow", "d": "Floating tab bar, light"}, {"n": "elevation.floating.dark", "v": "0 10px 36px rgba(0,0,0,0.50), inset 0 1px 0 rgba(255,255,255,0.12)", "t": "shadow", "d": "Floating tab bar, dark"}, {"n": "elevation.glow.brand", "v": "0 0 16px rgba(238,248,68,0.25)", "t": "shadow", "d": "Primary button on the session card"}, {"n": "elevation.blur.glass", "v": "blur(40px) saturate(1.8)", "t": "other", "d": "Backdrop filter for the tab bar"}]}, "sem": {"bg": [{"n": "bg.page", "css": "bg-page", "l": {"ref": "neutral.50", "hex": "#F4F4F0", "a": null}, "d": {"ref": "neutral.950", "hex": "#121212", "a": null}, "desc": "App background"}, {"n": "bg.surface", "css": "bg-surface", "l": {"ref": "neutral.0", "hex": "#FFFFFF", "a": null}, "d": {"ref": "neutral.850", "hex": "#1E1E1E", "a": null}, "desc": "Cards, sheets"}, {"n": "bg.neutral.default", "css": "bg-neutral", "l": {"ref": "neutral.100", "hex": "#F3F4F6", "a": null}, "d": {"ref": "neutral.800", "hex": "#2A2A2E", "a": null}, "desc": "Chips, inputs"}, {"n": "bg.neutral.bold", "css": "bg-neutral-bold", "l": {"ref": "neutral.900", "hex": "#18191E", "a": null}, "d": {"ref": "neutral.800", "hex": "#2A2A2E", "a": null}, "desc": "Session card"}, {"n": "bg.inverse.subtle", "css": "bg-inverse-subtle", "l": {"ref": "neutral.825", "hex": "#24262B", "a": null}, "d": {"ref": "neutral.825", "hex": "#24262B", "a": null}, "desc": "Chips on bold surfaces"}, {"n": "bg.brand.bold.default", "css": "bg-brand-bold", "l": {"ref": "yellow.500", "hex": "#EEF844", "a": null}, "d": {"ref": "yellow.500", "hex": "#EEF844", "a": null}, "desc": "Yellow fills"}, {"n": "bg.brand.bold.hovered", "css": "bg-brand-bold-hovered", "l": {"ref": "yellow.600", "hex": "#DDE733", "a": null}, "d": {"ref": "yellow.600", "hex": "#DDE733", "a": null}, "desc": "Yellow fill hover"}, {"n": "bg.track", "css": "bg-track", "l": {"ref": "neutral.200", "hex": "#E6E6E0", "a": null}, "d": {"ref": "neutral.750", "hex": "#33333A", "a": null}, "desc": "Progress track"}, {"n": "bg.glass", "css": "bg-glass", "l": {"ref": "neutral.0", "hex": "#FFFFFF", "a": 0.7}, "d": {"ref": "neutral.900", "hex": "#18191E", "a": 0.7}, "desc": "Floating tab bar (translucent)"}], "fg": [{"n": "fg.default", "css": "fg-default", "l": {"ref": "neutral.1000", "hex": "#111215", "a": null}, "d": {"ref": "neutral.50", "hex": "#F4F4F0", "a": null}, "desc": "Headings, primary text"}, {"n": "fg.subtle", "css": "fg-subtle", "l": {"ref": "neutral.700", "hex": "#4B4E56", "a": null}, "d": {"ref": "neutral.300", "hex": "#C9CBD1", "a": null}, "desc": "Body copy"}, {"n": "fg.subtlest", "css": "fg-subtlest", "l": {"ref": "neutral.600", "hex": "#63666E", "a": null}, "d": {"ref": "neutral.400", "hex": "#A1A4AE", "a": null}, "desc": "Sub-labels, metadata"}, {"n": "fg.placeholder", "css": "fg-placeholder", "l": {"ref": "neutral.500", "hex": "#8A8E99", "a": null}, "d": {"ref": "neutral.500", "hex": "#8A8E99", "a": null}, "desc": "Placeholders, dark-surface labels"}, {"n": "fg.inverse", "css": "fg-inverse", "l": {"ref": "neutral.0", "hex": "#FFFFFF", "a": null}, "d": {"ref": "neutral.0", "hex": "#FFFFFF", "a": null}, "desc": "Text on bold neutral surfaces"}, {"n": "fg.brand.default", "css": "fg-brand", "l": {"ref": "yellow.500", "hex": "#EEF844", "a": null}, "d": {"ref": "yellow.500", "hex": "#EEF844", "a": null}, "desc": "Yellow text on dark surfaces only"}, {"n": "fg.brand.inverse", "css": "fg-brand-inverse", "l": {"ref": "neutral.1000", "hex": "#111215", "a": null}, "d": {"ref": "neutral.1000", "hex": "#111215", "a": null}, "desc": "Text on yellow. Never white."}, {"n": "fg.danger", "css": "fg-danger", "l": {"ref": "red.500", "hex": "#FF4C58", "a": null}, "d": {"ref": "red.500", "hex": "#FF4C58", "a": null}, "desc": "Error and destructive text"}], "border": [{"n": "border.default", "css": "border-default", "l": {"ref": "neutral.1000", "hex": "#111215", "a": 0.05}, "d": {"ref": "neutral.0", "hex": "#FFFFFF", "a": 0.09}, "desc": "Dividers"}, {"n": "border.bold", "css": "border-bold", "l": {"ref": "neutral.1000", "hex": "#111215", "a": null}, "d": {"ref": "neutral.50", "hex": "#F4F4F0", "a": null}, "desc": "Outlined pills, checkbox ring"}, {"n": "border.glass", "css": "border-glass", "l": {"ref": "neutral.0", "hex": "#FFFFFF", "a": 0.3}, "d": {"ref": "neutral.0", "hex": "#FFFFFF", "a": 0.1}, "desc": "Tab bar edge"}, {"n": "border.danger", "css": "border-danger", "l": {"ref": "red.500", "hex": "#FF4C58", "a": null}, "d": {"ref": "red.500", "hex": "#FF4C58", "a": null}, "desc": "Destructive outline"}, {"n": "border.focused", "css": "border-focused", "l": {"ref": "neutral.1000", "hex": "#111215", "a": null}, "d": {"ref": "neutral.50", "hex": "#F4F4F0", "a": null}, "desc": "Focus ring"}]}, "type": [{"n": "typography.impact", "label": "Impact", "size": 64, "lh": 68, "fam": "Archivo", "weight": 900, "wname": "Black", "ls": null, "upper": false, "desc": "Distance on the session card. Rendered at width 125 in the app."}, {"n": "typography.large-title", "label": "Large Title", "size": 34, "lh": 40, "fam": "Archivo", "weight": 900, "wname": "Black", "ls": null, "upper": false, "desc": "Screen titles"}, {"n": "typography.stat", "label": "Stat", "size": 48, "lh": 52, "fam": "Archivo", "weight": 900, "wname": "Black", "ls": null, "upper": false, "desc": "Weekly and completed km (added)"}, {"n": "typography.title-1", "label": "Title 1", "size": 28, "lh": 34, "fam": "Archivo", "weight": 900, "wname": "Black", "ls": null, "upper": false, "desc": ""}, {"n": "typography.title-2", "label": "Title 2", "size": 24, "lh": 30, "fam": "Archivo", "weight": 900, "wname": "Black", "ls": null, "upper": false, "desc": "Session and card titles"}, {"n": "typography.title-3", "label": "Title 3", "size": 20, "lh": 26, "fam": "Archivo", "weight": 900, "wname": "Black", "ls": null, "upper": false, "desc": "Smallest display size"}, {"n": "typography.headline", "label": "Headline", "size": 17, "lh": 24, "fam": "Inter", "weight": 600, "wname": "Semi Bold", "ls": null, "upper": false, "desc": ""}, {"n": "typography.body", "label": "Body", "size": 17, "lh": 26, "fam": "Inter", "weight": 400, "wname": "Regular", "ls": null, "upper": false, "desc": ""}, {"n": "typography.callout", "label": "Callout", "size": 16, "lh": 24, "fam": "Inter", "weight": 400, "wname": "Regular", "ls": null, "upper": false, "desc": "Day numbers, inputs"}, {"n": "typography.button", "label": "Button", "size": 15, "lh": 20, "fam": "Inter", "weight": 700, "wname": "Bold", "ls": null, "upper": false, "desc": "Button labels"}, {"n": "typography.subhead", "label": "Subhead", "size": 15, "lh": 22, "fam": "Inter", "weight": 400, "wname": "Regular", "ls": null, "upper": false, "desc": ""}, {"n": "typography.footnote", "label": "Footnote", "size": 13, "lh": 20, "fam": "Inter", "weight": 400, "wname": "Regular", "ls": null, "upper": false, "desc": "Session notes"}, {"n": "typography.caption", "label": "Caption", "size": 12, "lh": 16, "fam": "Inter", "weight": 500, "wname": "Medium", "ls": null, "upper": false, "desc": "Chips, row titles and sub-text"}, {"n": "typography.label", "label": "Label", "size": 11, "lh": 16, "fam": "Inter", "weight": 500, "wname": "Medium", "ls": "0.08em", "upper": true, "desc": "Uppercase field labels, +0.08em (added)"}]};
 const ROOT=document.documentElement;
+const hexRGBA=(h,a)=>{if(a==null||a>=1)return h;const n=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return "rgba("+n[0]+","+n[1]+","+n[2]+","+a+")"};
+const ALLSEM=[...DS.sem.bg,...DS.sem.fg,...DS.sem.border];
 function applyTheme(mode){
   ROOT.setAttribute("data-theme",mode);
-  const set=(k,v)=>ROOT.style.setProperty("--"+k,v);
-  Object.entries(TOKENS.color.brand).forEach(([k,v])=>set(k,v.$value));
-  Object.entries(TOKENS.color[mode]).forEach(([k,v])=>set(k,v.$value));
-  set("tab-on",mode==="dark"?"rgba(255,255,255,0.14)":"rgba(0,0,0,0.08)");
-  set("glass-shadow",TOKENS.shadow["glass-"+mode].$value);
-  set("page-contrast",mode==="dark"?"#F4F4F0":"#111215");
+  const k=mode==="dark"?"d":"l";
+  ALLSEM.forEach(t=>ROOT.style.setProperty("--"+t.css,hexRGBA(t[k].hex,t[k].a)));
+  const sh=DS.fx.elevation.find(x=>x.n==="elevation.floating."+mode);
+  ROOT.style.setProperty("--tab-on",mode==="dark"?"rgba(255,255,255,0.14)":"rgba(0,0,0,0.08)");
+  ROOT.style.setProperty("--glass-shadow",sh.v);
+  ROOT.style.setProperty("--page-contrast",ALLSEM.find(t=>t.n==="fg.default")[k].hex);
 }
 const saved=localStorage.getItem("ds-theme");
 applyTheme(saved||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
@@ -25,121 +27,127 @@ applyTheme(saved||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"li
 :root{--display:'SF Pro Expanded',Archivo,Inter,system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--page);color:var(--text-primary);font:400 14px/20px Inter,system-ui,sans-serif;transition:background-color .3s,color .3s}
+body{margin:0;background:var(--bg-page);color:var(--fg-default);font:400 14px/20px Inter,system-ui,sans-serif;transition:background-color .3s,color .3s}
 button{font-family:inherit;cursor:pointer}
 .disp{font-family:var(--display);font-weight:900;font-stretch:125%}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--page) 82%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--border-subtle)}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg-page) 82%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--border-default)}
 header.top .wrap{display:flex;align-items:center;gap:16px;height:60px}
 .logo{font:900 16px/1 var(--display);font-stretch:125%;white-space:nowrap}
 nav.links{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
-nav.links a{color:var(--text-secondary);text-decoration:none;font-weight:500;font-size:13px;padding:8px 12px;border-radius:9999px;white-space:nowrap}
-nav.links a:hover{background:var(--surface-2);color:var(--text-primary)}
-.seg{display:flex;background:var(--surface-2);border-radius:9999px;padding:3px}
-.seg button{border:0;background:transparent;color:var(--text-secondary);font:600 12px Inter;height:30px;padding:0 12px;border-radius:9999px}
-.seg button.on{background:var(--accent);color:var(--text-on-accent)}
+nav.links a{color:var(--fg-subtlest);text-decoration:none;font-weight:500;font-size:13px;padding:8px 12px;border-radius:9999px;white-space:nowrap}
+nav.links a:hover{background:var(--bg-neutral);color:var(--fg-default)}
+.seg{display:flex;background:var(--bg-neutral);border-radius:9999px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--fg-subtlest);font:600 12px Inter;height:30px;padding:0 12px;border-radius:9999px}
+.seg button.on{background:var(--bg-brand-bold);color:var(--fg-brand-inverse)}
 .hero{padding:56px 0 24px}
 .hero h1{margin:0;font:900 clamp(36px,7vw,64px)/1.05 var(--display);font-stretch:125%;letter-spacing:-.04em}
-.hero p{max-width:640px;color:var(--text-body);font-size:16px;line-height:26px;margin:16px 0 0}
-section{padding:48px 0 8px;border-top:1px solid var(--border-subtle);margin-top:32px}
+.hero p{max-width:640px;color:var(--fg-subtle);font-size:16px;line-height:26px;margin:16px 0 0}
+section{padding:48px 0 8px;border-top:1px solid var(--border-default);margin-top:32px}
 section h2{margin:0 0 6px;font:900 32px/38px var(--display);font-stretch:125%;letter-spacing:-.025em}
-section .intro{color:var(--text-body);max-width:680px;margin:0 0 24px;font-size:14px;line-height:22px}
+section .intro{color:var(--fg-subtle);max-width:680px;margin:0 0 24px;font-size:14px;line-height:22px}
 h3{margin:28px 0 12px;font:600 18px/28px Inter}
-.lbl{font:500 11px/16px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary)}
+.lbl{font:500 11px/16px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-subtlest)}
 .grid{display:grid;gap:12px}
 .g2{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .g3{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-.card{background:var(--surface);border-radius:28px;padding:20px}
-.spec{background:var(--surface);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:14px}
-.spec .meta{color:var(--text-secondary);font-size:12px;line-height:18px;margin-top:auto}
-.spec .meta b{color:var(--text-primary)}
-table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:28px;overflow:hidden}
-th{text-align:left;font:500 11px/16px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary);padding:16px 20px 8px}
-td{padding:12px 20px;border-top:1px solid var(--border-subtle);vertical-align:middle;font-size:13px;line-height:18px}
-td small{display:block;color:var(--text-secondary);font-size:12px;margin-top:2px}
-.sw{display:inline-flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--text-primary);padding:0;font:500 12px/16px ui-monospace,Menlo,monospace}
-.sw i{width:36px;height:36px;border-radius:12px;border:1px solid var(--border-subtle);background-image:linear-gradient(45deg,#ccc 25%,transparent 25%,transparent 75%,#ccc 75%),linear-gradient(45deg,#ccc 25%,transparent 25%,transparent 75%,#ccc 75%);background-size:8px 8px;background-position:0 0,4px 4px;position:relative;overflow:hidden;flex:none}
+.card{background:var(--bg-surface);border-radius:28px;padding:20px}
+.spec{background:var(--bg-surface);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.spec .meta{color:var(--fg-subtlest);font-size:12px;line-height:18px;margin-top:auto}
+.spec .meta b{color:var(--fg-default)}
+table{width:100%;border-collapse:collapse;background:var(--bg-surface);border-radius:28px;overflow:hidden}
+th{text-align:left;font:500 11px/16px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-subtlest);padding:16px 20px 8px}
+td{padding:12px 20px;border-top:1px solid var(--border-default);vertical-align:middle;font-size:13px;line-height:18px}
+td small{display:block;color:var(--fg-subtlest);font-size:12px;margin-top:2px}
+.sw{display:inline-flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--fg-default);padding:0;font:500 12px/16px ui-monospace,Menlo,monospace}
+.sw i{width:36px;height:36px;border-radius:12px;border:1px solid var(--border-default);background-image:linear-gradient(45deg,#ccc 25%,transparent 25%,transparent 75%,#ccc 75%),linear-gradient(45deg,#ccc 25%,transparent 25%,transparent 75%,#ccc 75%);background-size:8px 8px;background-position:0 0,4px 4px;position:relative;overflow:hidden;flex:none}
 .sw i b{position:absolute;inset:0}
-.pass{background:var(--accent);color:var(--text-on-accent);border-radius:9999px;padding:3px 10px;font:700 11px Inter}
-.fail{background:var(--alert);color:#fff;border-radius:9999px;padding:3px 10px;font:700 11px Inter}
-.code{background:var(--session);color:#fff;border-radius:20px;padding:18px 20px;font:12px/18px ui-monospace,Menlo,monospace;white-space:pre;overflow:auto;max-height:260px}
+.pass{background:var(--bg-brand-bold);color:var(--fg-brand-inverse);border-radius:9999px;padding:3px 10px;font:700 11px Inter}
+.fail{background:var(--border-danger);color:#fff;border-radius:9999px;padding:3px 10px;font:700 11px Inter}
+.code{background:var(--bg-neutral-bold);color:#fff;border-radius:20px;padding:18px 20px;font:12px/18px ui-monospace,Menlo,monospace;white-space:pre;overflow:auto;max-height:260px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.btn{height:48px;border:0;border-radius:9999px;background:var(--accent);color:var(--text-on-accent);font:700 14px/20px Inter;padding:0 22px;transition:transform .3s var(--ease)}
+.btn{height:48px;border:0;border-radius:9999px;background:var(--bg-brand-bold);color:var(--fg-brand-inverse);font:700 14px/20px Inter;padding:0 22px;transition:transform .3s var(--ease)}
 .btn:active{transform:scale(.96)}
 .btn.glow{box-shadow:0 0 16px rgba(238,248,68,.25)}
-.btn.out{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+.btn.out{background:transparent;border:1px solid var(--bg-brand-bold);color:var(--bg-brand-bold)}
 .btn.full{width:100%}
-.pill{position:relative;height:32px;padding:0 14px;border-radius:9999px;border:1px solid var(--border-strong);color:var(--text-primary);background:transparent;font:600 12px Inter;transition:transform .3s var(--ease)}
+.pill{position:relative;height:32px;padding:0 14px;border-radius:9999px;border:1px solid var(--border-bold);color:var(--fg-default);background:transparent;font:600 12px Inter;transition:transform .3s var(--ease)}
 .pill:active{transform:scale(.96)}
-.pill.acc{border-color:var(--accent);color:var(--accent)}
-.pill.dng{border-color:var(--alert);color:var(--alert)}
-.chip{display:inline-block;background:var(--surface-2);color:var(--text-body);border-radius:9999px;padding:6px 12px;font:500 12px/16px Inter}
-.chip.acc{background:var(--accent);color:var(--text-on-accent);font-weight:700}
-.chip.ses{background:var(--session-chip);color:#fff}
-.session{background:var(--session);color:#fff;border-radius:28px;padding:24px}
-.session .lbl{color:var(--text-muted)}
-.inp{width:100%;height:48px;border:0;border-radius:16px;background:var(--surface-2);padding:0 14px;font:400 16px Inter;color:var(--text-primary)}
-.inp:focus{outline:2px solid var(--accent)}
+.pill.acc{border-color:var(--bg-brand-bold);color:var(--bg-brand-bold)}
+.pill.dng{border-color:var(--border-danger);color:var(--border-danger)}
+.chip{display:inline-block;background:var(--bg-neutral);color:var(--fg-subtle);border-radius:9999px;padding:6px 12px;font:500 12px/16px Inter}
+.chip.acc{background:var(--bg-brand-bold);color:var(--fg-brand-inverse);font-weight:700}
+.chip.ses{background:var(--bg-inverse-subtle);color:#fff}
+.session{background:var(--bg-neutral-bold);color:#fff;border-radius:28px;padding:24px}
+.session .lbl{color:var(--fg-placeholder)}
+.inp{width:100%;height:48px;border:0;border-radius:16px;background:var(--bg-neutral);padding:0 14px;font:400 16px Inter;color:var(--fg-default)}
+.inp:focus{outline:2px solid var(--bg-brand-bold)}
 .rpe{display:flex;flex-wrap:wrap;gap:8px}
-.rpe button{width:44px;height:44px;border-radius:50%;border:0;background:var(--surface-2);color:var(--text-primary);font:600 14px Inter}
-.rpe button.on{background:var(--accent);color:var(--text-on-accent)}
-.cb{width:32px;height:32px;border-radius:50%;border:2px solid var(--border-strong);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;padding:0;color:#111215}
-.cb svg{opacity:0}.cb.on{background:var(--accent)}.cb.on svg{opacity:1}.cb[disabled]{opacity:.3}
-.bar{height:10px;border-radius:9999px;background:var(--track);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--text-primary);border-radius:inherit;transition:width .3s var(--ease)}
+.rpe button{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg-neutral);color:var(--fg-default);font:600 14px Inter}
+.rpe button.on{background:var(--bg-brand-bold);color:var(--fg-brand-inverse)}
+.cb{width:32px;height:32px;border-radius:50%;border:2px solid var(--border-bold);background:var(--bg-surface);display:inline-flex;align-items:center;justify-content:center;padding:0;color:#111215}
+.cb svg{opacity:0}.cb.on{background:var(--bg-brand-bold)}.cb.on svg{opacity:1}.cb[disabled]{opacity:.3}
+.bar{height:10px;border-radius:9999px;background:var(--bg-track);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--fg-default);border-radius:inherit;transition:width .3s var(--ease)}
 .badges{display:flex;gap:14px;flex-wrap:wrap}
-.badge{position:relative;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--text-on-accent);display:flex;align-items:center;justify-content:center;border:0;transition:transform .3s var(--ease)}
+.badge{position:relative;width:36px;height:36px;border-radius:50%;background:var(--bg-brand-bold);color:var(--fg-brand-inverse);display:flex;align-items:center;justify-content:center;border:0;transition:transform .3s var(--ease)}
 .badge:active{transform:scale(.95)}
-.badge.rest{background:var(--surface-2);color:var(--text-primary)}
-.badge.today{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--border-strong)}
+.badge.rest{background:var(--bg-neutral);color:var(--fg-default)}
+.badge.today{box-shadow:0 0 0 2px var(--bg-surface),0 0 0 4px var(--border-bold)}
 .badge .tick{position:absolute;right:-4px;bottom:-4px;width:16px;height:16px;border-radius:50%;background:#111215;color:#EEF844;display:flex;align-items:center;justify-content:center}
-.accd{background:var(--surface);border-radius:28px;padding:20px}
-.acc-h{width:100%;display:flex;justify-content:space-between;align-items:flex-start;text-align:left;border:0;background:transparent;color:var(--text-primary);padding:0}
-.chev{width:44px;height:44px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex:none;color:var(--page-contrast)}
+.accd{background:var(--bg-surface);border-radius:28px;padding:20px}
+.acc-h{width:100%;display:flex;justify-content:space-between;align-items:flex-start;text-align:left;border:0;background:transparent;color:var(--fg-default);padding:0}
+.chev{width:44px;height:44px;border-radius:50%;background:var(--bg-neutral);display:flex;align-items:center;justify-content:center;flex:none;color:var(--page-contrast)}
 .chev svg{transition:transform .3s var(--ease)}.accd.open .chev svg{transform:rotate(180deg)}
 .acc-b{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s var(--ease),visibility .3s}
 .accd.open .acc-b{grid-template-rows:1fr;visibility:visible}.acc-b>div{overflow:hidden}
-.stage{position:relative;height:340px;border-radius:28px;overflow:hidden;background:var(--page);border:1px solid var(--border-subtle)}
+.stage{position:relative;height:340px;border-radius:28px;overflow:hidden;background:var(--bg-page);border:1px solid var(--border-default)}
 .scrim{position:absolute;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .3s}
 .stage.open .scrim{opacity:1;pointer-events:auto}
-.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:28px 28px 0 0;padding:20px 24px 24px;transform:translateY(100%);transition:transform .3s var(--ease)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bg-surface);border-radius:28px 28px 0 0;padding:20px 24px 24px;transform:translateY(100%);transition:transform .3s var(--ease)}
 .stage.open .sheet{transform:none}
 .glass-stage{border-radius:28px;padding:40px 16px;background:radial-gradient(circle at 20% 30%,#EEF844 0,transparent 40%),radial-gradient(circle at 80% 70%,#FF4C58 0,transparent 38%),linear-gradient(135deg,#6b7cff,#18191E)}
-.tabbar{display:flex;gap:4px;padding:6px;border-radius:9999px;background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(40px) saturate(1.8);-webkit-backdrop-filter:blur(40px) saturate(1.8);box-shadow:var(--glass-shadow);max-width:380px;margin:0 auto}
-.tab{flex:1;height:56px;border:0;border-radius:9999px;background:transparent;color:var(--text-secondary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:500 11px/13px Inter}
-.tab.on{background:var(--tab-on);color:var(--text-primary)}
+.tabbar{display:flex;gap:4px;padding:6px;border-radius:9999px;background:var(--bg-glass);border:1px solid var(--border-glass);backdrop-filter:blur(40px) saturate(1.8);-webkit-backdrop-filter:blur(40px) saturate(1.8);box-shadow:var(--glass-shadow);max-width:380px;margin:0 auto}
+.tab{flex:1;height:56px;border:0;border-radius:9999px;background:transparent;color:var(--fg-subtlest);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:500 11px/13px Inter}
+.tab.on{background:var(--tab-on);color:var(--fg-default)}
 .tab .f{display:none}.tab.on .f{display:block}.tab.on .o{display:none}
-.yellow{background:var(--accent);color:var(--text-on-accent);border-radius:28px;padding:20px}
+.yellow{background:var(--bg-brand-bold);color:var(--fg-brand-inverse);border-radius:28px;padding:20px}
 .yellow .bar{background:rgba(0,0,0,.1)}.yellow .bar i{background:#111215}
 .circ{width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.1);color:#111215;display:flex;align-items:center;justify-content:center}
 .run{background:#121212;color:#fff;border-radius:28px;padding:28px 20px;text-align:center}
 .run .lbl{color:#fff}
-.bx{height:56px;width:56px;border-radius:16px;background:var(--accent);transition:transform .6s var(--ease)}
-.motionlane{background:var(--surface);border-radius:20px;padding:16px;overflow:hidden}
+.bx{height:56px;width:56px;border-radius:16px;background:var(--bg-brand-bold);transition:transform .6s var(--ease)}
+.motionlane{background:var(--bg-surface);border-radius:20px;padding:16px;overflow:hidden}
 .motionlane.go .bx{transform:translateX(min(70vw,640px))}
 .ruler{display:flex;flex-direction:column;gap:10px}
-.ruler div{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--text-secondary)}
-.ruler i{display:block;height:16px;background:var(--accent);border-radius:4px;border:1px solid var(--border-strong)}
-.rad{width:88px;height:88px;background:var(--accent);border:1px solid var(--border-strong)}
+.ruler div{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--fg-subtlest)}
+.ruler i{display:block;height:16px;background:var(--bg-brand-bold);border-radius:4px;border:1px solid var(--border-bold)}
+.rad{width:88px;height:88px;background:var(--bg-brand-bold);border:1px solid var(--border-bold)}
 .gap li{margin:6px 0}
-ul.clean{padding-left:18px;margin:0;color:var(--text-body)}
-footer{padding:56px 0 80px;color:var(--text-secondary);font-size:12px}
+ul.clean{padding-left:18px;margin:0;color:var(--fg-subtle)}
+footer{padding:56px 0 80px;color:var(--fg-subtlest);font-size:12px}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <div class="logo">MARATRAINPLAN</div>
-  <nav class="links"><a href="#foundations">Colour</a><a href="#type">Type</a><a href="#layout">Layout</a><a href="#elevation">Elevation</a><a href="#icons">Icons</a><a href="#components">Components</a><a href="#patterns">Patterns</a><a href="#a11y">Accessibility</a><a href="#use">Use it</a></nav>
+  <nav class="links"><a href="#structure">Structure</a><a href="#foundations">Colour</a><a href="#type">Type</a><a href="#layout">Layout</a><a href="#elevation">Elevation</a><a href="#icons">Icons</a><a href="#components">Components</a><a href="#patterns">Patterns</a><a href="#a11y">Accessibility</a><a href="#use">Use it</a></nav>
   <div class="seg" id="themeSeg"><button data-m="light">Light</button><button data-m="dark">Dark</button></div>
 </div></header>
 
 <main class="wrap">
 <div class="hero">
-  <div class="lbl">Design system v1.0 · London Marathon 2027</div>
+  <div class="lbl">Design system v2.0 · London Marathon 2027</div>
   <h1>MaraTrainPlan</h1>
   <p>The visual language of a mobile-first marathon training PWA. High-contrast neon yellow on off-white or charcoal, expanded black display type for big numbers, Inter for everything else. Every value on this page is read from the same tokens file the app was built from, and every component is live.</p>
   <div class="row" style="margin-top:20px"><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="tokens.json" download>Download tokens.json</a><button class="pill" id="cpCss">Copy CSS variables</button><button class="pill" id="cpTw">Copy Tailwind config</button></div>
 </div>
+
+<section id="structure">
+  <h2>Token structure</h2>
+  <p class="intro">Three tiers: primitives hold raw values, semantic collections give them roles, and components point at roles. Names are property first: <b>bg.surface</b>, <b>fg.subtle</b>, <b>border.bold</b>.</p>
+  <table id="collTable"><thead><tr><th>Tier</th><th>Collection</th><th>Tokens</th></tr></thead><tbody></tbody></table>
+</section>
 
 <section id="principles">
   <h2>Principles</h2>
@@ -155,16 +163,16 @@ footer{padding:56px 0 80px;color:var(--text-secondary);font-size:12px}
 
 <section id="foundations">
   <h2>Colour</h2>
-  <p class="intro">Brand colours are fixed. Roles change between light and dark, so build with the role name, never the hex. Click any swatch to copy its value.</p>
-  <h3>Brand</h3><div class="grid g3" id="brandSw"></div>
-  <h3>Roles, light and dark</h3><table id="roleTable"><thead><tr><th>Role</th><th>Light</th><th>Dark</th><th>Use</th></tr></thead><tbody></tbody></table>
+  <p class="intro">Primitives are fixed raw values. Semantic roles point at them and change between light and dark, so build with the role name, never the hex. Click any swatch to copy its value.</p>
+  <h3>Primitives</h3><div class="grid g3" id="brandSw"></div>
+  <h3>Semantic: BG, FG and Border</h3><p class="intro">Each role points at a primitive. Light and dark differ only here. Where a role is named .default it is written without the suffix.</p><table id="roleTable"><thead><tr><th>Role</th><th>Light</th><th>Dark</th><th>Use</th></tr></thead><tbody></tbody></table>
   <h3>Contrast (WCAG)</h3><p class="intro">Computed live from the tokens. AA needs 4.5:1 for small text.</p>
   <table id="contrast"><thead><tr><th>Pair</th><th>Light</th><th>Dark</th></tr></thead><tbody></tbody></table>
 </section>
 
 <section id="type">
   <h2>Typography</h2>
-  <p class="intro">Two families, split by size. <b>Archivo Expanded Black</b> (width 125, weight 900) for 20px and up, standing in for SF Pro Expanded Black, which cannot be shipped on the web. <b>Inter</b> for 18px and below. Type in the box to preview your own text.</p>
+  <p class="intro">The Typography collection has 14 styles: 12 from the approved scale plus Stat and Label. <b>Archivo Black</b> is used for 20px and up (the app renders it at width 125, standing in for SF Pro Expanded Black, which cannot be shipped on the web). <b>Inter</b> is used below that. Type in the box to preview your own text.</p>
   <div class="row" style="margin-bottom:16px"><input class="inp" id="sample" placeholder="Type to preview (e.g. Run 1: Easy Run)" style="max-width:420px"></div>
   <div class="grid g2" id="typeGrid"></div>
 </section>
@@ -189,6 +197,7 @@ footer{padding:56px 0 80px;color:var(--text-secondary);font-size:12px}
   <div class="grid g2" style="margin-top:12px" id="shadows"></div>
   <h3>Motion</h3>
   <div class="motionlane" id="lane"><div class="bx"></div></div>
+  <div class="card" id="motionTok" style="margin-top:12px"></div>
   <div class="row" style="margin-top:12px"><button class="pill" id="replay">Replay</button><span class="lbl">cubic-bezier(0.16, 1, 0.3, 1) · 300ms for UI, 600ms here so you can see it</span></div>
 </section>
 
@@ -200,7 +209,7 @@ footer{padding:56px 0 80px;color:var(--text-secondary);font-size:12px}
 
 <section id="components">
   <h2>Components</h2>
-  <p class="intro">Live and interactive. Press, tap and toggle them.</p>
+  <p class="intro">Live and interactive. Press, tap and toggle them. These demos still mirror the current app, so their type sizes follow the old scale until the app adopts the new Typography collection.</p>
 
   <h3>Buttons and pills</h3>
   <div class="grid g2">
@@ -215,7 +224,7 @@ footer{padding:56px 0 80px;color:var(--text-secondary);font-size:12px}
   <div class="session" style="max-width:420px">
     <div class="row" style="justify-content:space-between"><div class="lbl">Next run: Wed 6 Jan</div><button class="pill acc">view</button></div>
     <div class="disp" style="font-size:24px;line-height:30px;letter-spacing:-.025em;margin-top:8px">Run 1: Easy Run</div>
-    <div style="display:flex;align-items:baseline;gap:6px;margin-top:12px"><span class="disp" style="font-size:64px;line-height:64px;letter-spacing:-.05em">7</span><span style="font:600 18px/28px Inter;color:var(--text-muted)">km</span></div>
+    <div style="display:flex;align-items:baseline;gap:6px;margin-top:12px"><span class="disp" style="font-size:64px;line-height:64px;letter-spacing:-.05em">7</span><span style="font:600 18px/28px Inter;color:var(--fg-placeholder)">km</span></div>
     <div style="font-size:13px;line-height:20px;margin-top:12px">7 km easy conversational pace (Z2)</div>
     <div class="row" style="margin-top:14px"><span class="chip ses">PACE @ 6:05-6:15/km</span><span class="chip ses">London</span><span class="chip ses">Week 1 · Base</span></div>
     <button class="btn glow full" style="margin-top:18px">Mark as done</button>
@@ -239,12 +248,12 @@ footer{padding:56px 0 80px;color:var(--text-secondary);font-size:12px}
   </div>
 
   <h3>Accordion</h3>
-  <div class="accd open" id="acc" style="max-width:420px"><button class="acc-h" aria-expanded="true"><div><div class="disp" style="font-size:24px;line-height:30px;letter-spacing:-.025em">Base</div><div style="font-size:13px;color:var(--text-secondary);margin-top:2px">Aerobic Base &amp; Building</div><div style="margin-top:8px"><span class="chip">135 km</span></div></div><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
-    <div class="acc-b"><div><div style="padding-top:12px"><div style="display:flex;justify-content:space-between;font-weight:600;padding:10px 0;border-top:1px solid var(--border-subtle)"><span>Week 1</span><span>32 km</span></div><div style="display:flex;justify-content:space-between;font-weight:600;padding:10px 0;border-top:1px solid var(--border-subtle)"><span>Week 2</span><span>36 km</span></div></div></div></div></div>
+  <div class="accd open" id="acc" style="max-width:420px"><button class="acc-h" aria-expanded="true"><div><div class="disp" style="font-size:24px;line-height:30px;letter-spacing:-.025em">Base</div><div style="font-size:13px;color:var(--fg-subtlest);margin-top:2px">Aerobic Base &amp; Building</div><div style="margin-top:8px"><span class="chip">135 km</span></div></div><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+    <div class="acc-b"><div><div style="padding-top:12px"><div style="display:flex;justify-content:space-between;font-weight:600;padding:10px 0;border-top:1px solid var(--border-default)"><span>Week 1</span><span>32 km</span></div><div style="display:flex;justify-content:space-between;font-weight:600;padding:10px 0;border-top:1px solid var(--border-default)"><span>Week 2</span><span>36 km</span></div></div></div></div></div>
 
   <h3>Bottom sheet</h3>
   <div class="stage" id="stage"><div style="padding:20px"><button class="btn" id="openSheet">Open sheet</button></div><div class="scrim" id="scrim"></div>
-    <div class="sheet"><div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div><div class="lbl">Wed 6 Jan · Week 1</div><div class="disp" style="font-size:24px;line-height:30px;letter-spacing:-.025em;margin-top:6px">Run 1: Easy Run</div></div><button class="chev" id="closeSheet" aria-label="Close" style="border:0;font-size:18px;color:var(--text-primary)">✕</button></div>
+    <div class="sheet"><div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div><div class="lbl">Wed 6 Jan · Week 1</div><div class="disp" style="font-size:24px;line-height:30px;letter-spacing:-.025em;margin-top:6px">Run 1: Easy Run</div></div><button class="chev" id="closeSheet" aria-label="Close" style="border:0;font-size:18px;color:var(--fg-default)">✕</button></div>
     <div style="margin-top:16px"><div class="lbl">Target distance</div><div style="font:600 18px/28px Inter">7 km</div></div></div></div>
 
   <h3>Floating tab bar</h3>
@@ -273,13 +282,13 @@ footer{padding:56px 0 80px;color:var(--text-secondary);font-size:12px}
   <p class="intro">What the system guarantees, and where it falls short today.</p>
   <div class="grid g2">
     <div class="card"><div class="lbl" style="margin-bottom:10px">Rules</div><ul class="clean"><li>Text on yellow is always dark.</li><li>Body copy needs 4.5:1 on its surface.</li><li>All controls are at least 44px to hit.</li><li>Icon-only buttons carry an aria-label.</li><li>The app follows the system light or dark setting.</li></ul></div>
-    <div class="card"><div class="lbl" style="margin-bottom:10px">Known gaps</div><ul class="clean"><li><b>Muted text</b> (#8A8E99) fails AA on white (3.3:1) and on the dark-mode session card (4.4:1). It is used for placeholders and small labels on dark surfaces.</li><li><b>Focus ring</b> is neon yellow, which is weak on light surfaces.</li><li><b>Reduced motion</b> is not handled yet.</li><li><b>Dark mode</b> is currently CSS overrides on a text-ink class that is also used on yellow. Semantic tokens would remove this.</li><li><b>Accent hover</b> token exists but is unused.</li><li><b>Display font</b> is Archivo, not SF Pro Expanded.</li></ul></div>
+    <div class="card"><div class="lbl" style="margin-bottom:10px">Known gaps</div><ul class="clean"><li><b>Muted text</b> (#8A8E99) fails AA on white (3.3:1) and on the dark-mode session card (4.4:1). It is used for placeholders and small labels on dark surfaces.</li><li><b>Focus ring</b> is neon yellow, which is weak on light surfaces.</li><li><b>Reduced motion</b> is not handled yet.</li><li><b>Dark mode</b> in the app is still CSS overrides on a text-ink class that is also used on yellow. Adopting these semantic tokens would remove that.</li><li><b>Accent hover</b> token (bg.brand.bold.hovered) exists but is unused.</li><li><b>Typography</b> tokens describe the new scale. The app has not adopted it yet, so sizes differ.</li><li><b>Display font</b> is Archivo, not SF Pro Expanded.</li></ul></div>
   </div>
 </section>
 
 <section id="use">
   <h2>Use the tokens</h2>
-  <p class="intro">The JSON follows the W3C design tokens format (<code>$value</code>, <code>$type</code>), so Tokens Studio and Style Dictionary can read it. In Figma, open Tokens Studio, choose Import, pick tokens.json, and map the <b>light</b> and <b>dark</b> groups to two themes.</p>
+  <p class="intro">The JSON follows the W3C design tokens format (<code>$value</code>, <code>$type</code>) with token sets for each collection, plus Light and Dark themes. In Figma, open Tokens Studio, choose Import, and pick tokens.json. Opacity on glass and border tokens is stored as an extension on the token.</p>
   <div class="grid g2"><div><div class="lbl" style="margin-bottom:8px">CSS variables</div><pre class="code" id="cssOut"></pre></div><div><div class="lbl" style="margin-bottom:8px">Tailwind config</div><pre class="code" id="twOut"></pre></div></div>
 </section>
 <footer>MaraTrainPlan design system v1.0. Designed by Matteo Reggi, built with Claude.</footer>
@@ -297,26 +306,35 @@ const ICON={
  rest:'<path d="M4 9h13v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M17 10h1.5a2 2 0 0 1 0 4H17"/><path d="M8 3v2M12 3v2"/>',
  check:'<path d="M5 12l5 5 9-10"/>'};
 const NAV=[["Overview",'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>','<path fill="currentColor" d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],
- ["Weekly",'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>','<rect x="3" y="5" width="18" height="16" rx="2" fill="currentColor"/><path d="M3 10h18" style="stroke:var(--surface)"/><path d="M8 3v4M16 3v4"/>'],
+ ["Weekly",'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>','<rect x="3" y="5" width="18" height="16" rx="2" fill="currentColor"/><path d="M3 10h18" style="stroke:var(--bg-surface)"/><path d="M8 3v4M16 3v4"/>'],
  ["Plan",'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>','<path d="M3 17l6-6 4 4 8-8" stroke-width="3"/><path d="M15 7h6v6z" fill="currentColor"/>'],
- ["History",'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','<circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M12 7v5l3 2" style="stroke:var(--surface)"/>']];
-const val=(m,n)=>n.startsWith("brand.")?TOKENS.color.brand[n.slice(6)].$value:TOKENS.color[m][n].$value;
+ ["History",'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','<circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M12 7v5l3 2" style="stroke:var(--bg-surface)"/>']];
+const short=n=>n.replace(/^(bg\.neutral|bg\.brand\.bold|fg\.brand)\.default$/,"$1");
+const semFind=n=>ALLSEM.find(t=>t.n===n);
+const val=(m,n)=>semFind(n)[m==="dark"?"d":"l"].hex;
 function lum(h){const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]}
 const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 const sw=(hex,label)=>`<button class="sw" data-copy="${hex}"><i><b style="background:${hex}"></b></i><span>${label||hex}</span></button>`;
+const pct=a=>a==null?"":" @ "+Math.round(a*100)+"%";
+const fam=f=>f==="Archivo"?"'SF Pro Expanded', Archivo, Inter, system-ui, sans-serif":"Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
 function render(){
- $("#brandSw").innerHTML=Object.entries(TOKENS.color.brand).map(([k,v])=>`<div class="card" style="padding:16px">${sw(v.$value,k+" "+v.$value)}<div style="color:var(--text-secondary);font-size:12px;margin-top:8px">${v.$description}</div></div>`).join("");
- $("#roleTable tbody").innerHTML=Object.keys(TOKENS.color.light).map(k=>`<tr><td><b>${k}</b></td><td>${sw(TOKENS.color.light[k].$value)}</td><td>${sw(TOKENS.color.dark[k].$value)}</td><td>${TOKENS.color.light[k].$description}</td></tr>`).join("");
- const pairs=[["text-primary","page"],["text-primary","surface"],["text-body","surface"],["text-secondary","surface"],["text-secondary","page"],["text-muted","surface"],["text-muted","session"],["text-on-accent","brand.accent"],["text-on-session","session"],["brand.accent","session"]];
- $("#contrast tbody").innerHTML=pairs.map(([f,b])=>{const cell=m=>{const r=ratio(val(m,f),val(m,b));return `<span class="${r>=4.5?"pass":"fail"}">${r.toFixed(1)}:1 ${r>=4.5?"AA":"Fail"}</span>`};return `<tr><td><b>${f.replace("brand.","")}</b> on ${b.replace("brand.","")}</td><td>${cell("light")}</td><td>${cell("dark")}</td></tr>`}).join("");
- const sample={hero:"7 km",stat:"32 km","title-screen":"Overview",title:"Run 1: Easy Run",heading:"Distance",day:"Wed 6",["row-title"]:"Gym: Upper Body",button:"Mark as done",body:"7 km easy conversational pace (Z2)",chip:"Adidas EVO SL",label:"Distance (km)",input:"7.5"};
+ $("#brandSw").innerHTML=Object.entries(DS.prim).map(([g,arr])=>`<div class="card" style="padding:16px;grid-column:1/-1"><div class="lbl" style="margin-bottom:12px">${g} (${arr.length})</div><div style="display:flex;flex-wrap:wrap;gap:12px 20px">${arr.map(t=>sw(t.v,t.n.split(".")[1]+" · "+t.v)).join("")}</div></div>`).join("");
+ const rows=[];
+ Object.entries(DS.sem).forEach(([g,arr])=>{rows.push(`<tr><td colspan="4" style="padding-top:22px"><div class="lbl">${g.toUpperCase()} (${arr.length})</div></td></tr>`);arr.forEach(t=>rows.push(`<tr><td><b>${short(t.n)}</b></td><td>${sw(hexRGBA(t.l.hex,t.l.a),t.l.ref+pct(t.l.a))}</td><td>${sw(hexRGBA(t.d.hex,t.d.a),t.d.ref+pct(t.d.a))}</td><td>${t.desc}</td></tr>`))});
+ $("#roleTable tbody").innerHTML=rows.join("");
+ const pairs=[["fg.default","bg.page"],["fg.default","bg.surface"],["fg.subtle","bg.surface"],["fg.subtlest","bg.surface"],["fg.subtlest","bg.page"],["fg.placeholder","bg.surface"],["fg.placeholder","bg.neutral.bold"],["fg.brand.inverse","bg.brand.bold.default"],["fg.inverse","bg.neutral.bold"],["fg.brand.default","bg.neutral.bold"]];
+ $("#contrast tbody").innerHTML=pairs.map(([f,b])=>{const cell=m=>{const r=ratio(val(m,f),val(m,b));return `<span class="${r>=4.5?"pass":"fail"}">${r.toFixed(1)}:1 ${r>=4.5?"AA":"Fail"}</span>`};return `<tr><td><b>${short(f)}</b> on ${short(b)}</td><td>${cell("light")}</td><td>${cell("dark")}</td></tr>`}).join("");
+ const sample={impact:"7.0 km",stat:"32 km","large-title":"Find your next easy run.","title-1":"Find your next easy run.","title-2":"Find your next easy run.","title-3":"Find your next easy run.",headline:"Find your next easy run.",body:"Find your next easy run.",callout:"Find your next easy run.",button:"Mark as done",subhead:"Find your next easy run.",footnote:"Find your next easy run.",caption:"Find your next easy run.",label:"Distance (km)"};
  const custom=$("#sample").value;
- $("#typeGrid").innerHTML=Object.entries(TOKENS.typography.scale).map(([k,t])=>{const v=t.$value,disp=v.fontFamily.includes("display"),txt=custom||sample[k];return `<div class="spec"><div style="font-family:${disp?TOKENS.typography.fontFamily.display.$value:TOKENS.typography.fontFamily.body.$value};font-size:${v.fontSize};line-height:${v.lineHeight};font-weight:${v.fontWeight};letter-spacing:${v.letterSpacing};${disp?"font-stretch:125%;":""}${v.textCase?"text-transform:uppercase;":""}overflow-wrap:anywhere">${txt}</div><div class="meta"><b>${k}</b> · ${v.fontSize} / ${v.lineHeight} · ${v.fontWeight} · ${v.letterSpacing} · ${disp?"Display":"Inter"}<br>${t.$description}</div></div>`}).join("");
- const ruler=(o,key)=>Object.entries(o).map(([k,v])=>`<div><i style="width:${v.$value}"></i><span><b style="color:var(--text-primary)">${k}</b> ${v.$value}${v.$description?" · "+v.$description:""}</span></div>`).join("");
- $("#spacing").innerHTML=ruler(TOKENS.spacing);
- $("#sizes").innerHTML=ruler(TOKENS.size);
- $("#radius").innerHTML=Object.entries(TOKENS.radius).map(([k,v])=>`<div style="text-align:center;font-size:12px;color:var(--text-secondary)"><div class="rad" style="border-radius:${v.$value}"></div><b style="color:var(--text-primary)">${k}</b><br>${v.$value}</div>`).join("");
- $("#shadows").innerHTML=Object.entries(TOKENS.shadow).map(([k,v])=>`<div class="spec"><div style="height:44px;border-radius:9999px;background:var(--surface-2);box-shadow:${v.$value}"></div><div class="meta"><b>${k}</b><br>${v.$value}<br>${v.$description}</div></div>`).join("");
+ $("#typeGrid").innerHTML=DS.type.map(t=>{const k=t.n.replace("typography.",""),disp=t.fam==="Archivo";return `<div class="spec"><div style="font-family:${fam(t.fam)};font-size:${t.size}px;line-height:${t.lh}px;font-weight:${t.weight};${t.ls?"letter-spacing:"+t.ls+";":""}${disp?"font-stretch:125%;":""}${t.upper?"text-transform:uppercase;":""}overflow-wrap:anywhere">${custom||sample[k]}</div><div class="meta"><b>${t.label}</b> · ${t.n}<br>${t.size} / ${t.lh} · ${t.fam} ${t.wname}${t.ls?" · "+t.ls:""}<br>${t.desc}</div></div>`}).join("");
+ const ruler=arr=>arr.map(t=>`<div><i style="width:${t.v}"></i><span><b style="color:var(--fg-default)">${t.n}</b> ${t.v}${t.d?" · "+t.d:""}</span></div>`).join("");
+ $("#spacing").innerHTML=ruler(DS.dims.space);
+ $("#sizes").innerHTML=ruler(DS.dims.size);
+ $("#radius").innerHTML=DS.dims.radius.map(t=>`<div style="text-align:center;font-size:12px;color:var(--fg-subtlest)"><div class="rad" style="border-radius:${t.v}"></div><b style="color:var(--fg-default)">${t.n}</b><br>${t.v}</div>`).join("");
+ $("#shadows").innerHTML=DS.fx.elevation.filter(t=>t.t==="shadow").map(t=>`<div class="spec"><div style="height:44px;border-radius:9999px;background:var(--bg-neutral);box-shadow:${t.v}"></div><div class="meta"><b>${t.n}</b><br>${t.v}<br>${t.d}</div></div>`).join("");
+ $("#motionTok").innerHTML=`<div class="lbl" style="margin-bottom:8px">Motion tokens</div>`+DS.fx.motion.map(t=>`<div style="font-size:13px;line-height:22px"><b>${t.n}</b> · ${t.v} · <span style="color:var(--fg-subtlest)">${t.d}</span></div>`).join("");
+ const coll=[["Primitives","Neutral",DS.prim.neutral.length],["Primitives","Yellow",DS.prim.yellow.length],["Primitives","Red",DS.prim.red.length],["Primitives","Space",DS.dims.space.length],["Primitives","Radius",DS.dims.radius.length],["Primitives","Size",DS.dims.size.length],["Primitives","Motion",DS.fx.motion.length],["Primitives","Elevation",DS.fx.elevation.length],["Semantic","BG",DS.sem.bg.length],["Semantic","FG",DS.sem.fg.length],["Semantic","Border",DS.sem.border.length],["Semantic","Typography",DS.type.length]];
+ $("#collTable tbody").innerHTML=coll.map(c=>`<tr><td>${c[0]}</td><td><b>${c[1]}</b></td><td>${c[2]}</td></tr>`).join("")+`<tr><td></td><td><b>Total</b></td><td><b>${coll.reduce((a,c)=>a+c[2],0)}</b></td></tr>`;
  $("#iconRow").innerHTML=[["run","Run"],["gym","Gym"],["yoga","Core / mobility"],["rest","Rest"]].map(([k,n])=>`<div style="text-align:center;width:96px"><div class="badge" style="margin:0 auto 8px">${mk(ICON[k]).replace('width="22" height="22"','width="18" height="18"')}</div><div class="lbl">${n}</div></div>`).join("")+NAV.map(n=>`<div style="text-align:center;width:96px"><div class="row" style="justify-content:center;gap:6px;flex-wrap:nowrap">${mk(n[1])}${mk(n[2])}</div><div class="lbl" style="margin-top:8px">${n[0]}</div></div>`).join("");
  const bd=(k,x="",tick="")=>`<button class="badge ${k==="rest"?"rest":""} ${x}">${mk(ICON[k]).replace('width="22" height="22"','width="18" height="18"')}${tick?`<span class="tick">${mk(ICON.check,0).replace('width="22" height="22"','width="10" height="10"').replace('stroke-width="2.2"','stroke-width="4"')}</span>`:""}</button>`;
  $("#badgeRow").innerHTML=bd("run")+bd("gym")+bd("yoga")+bd("rest")+bd("run","","t")+bd("run","today");
@@ -325,14 +343,16 @@ function render(){
  tabHtml($("#tabbar"));tabHtml($("#tabbarGlass"));
 }
 function css(){
- const v=(o,p)=>Object.entries(o).map(([k,t])=>`  --${p}-${k}: ${t.$value};`).join("\n");
- const dim=(o,p)=>Object.entries(o).map(([k,t])=>`  --${p}-${k}: ${t.$value};`).join("\n");
- return `:root {\n${v(TOKENS.color.brand,"color")}\n${v(TOKENS.color.light,"color")}\n${dim(TOKENS.spacing,"space")}\n${dim(TOKENS.radius,"radius")}\n${dim(TOKENS.size,"size")}\n  --ease: cubic-bezier(0.16, 1, 0.3, 1);\n  --duration: 300ms;\n}\n\n[data-theme="dark"] {\n${v(TOKENS.color.dark,"color")}\n}`;
+ const v=t=>"  --"+t.n.replace(/\./g,"-")+": "+t.v+";";
+ const prim=Object.values(DS.prim).flat().map(v).join("\n"),dims=Object.values(DS.dims).flat().map(v).join("\n");
+ const sem=m=>ALLSEM.map(t=>"  --"+t.css+": "+(t[m].a==null?"var(--"+t[m].ref.replace(/\./g,"-")+")":hexRGBA(t[m].hex,t[m].a))+";").join("\n");
+ return ":root {\n"+prim+"\n"+dims+"\n"+sem("l")+"\n}\n\n[data-theme=\"dark\"] {\n"+sem("d")+"\n}";
 }
 function tw(){
- const col=Object.keys(TOKENS.color.light).map(k=>`      '${k}': 'var(--color-${k})'`).join(",\n");
- const r=Object.entries(TOKENS.radius).map(([k,t])=>`      '${k}': '${t.$value}'`).join(",\n");
- return `// tailwind.config.js (use with the CSS variables above)\nmodule.exports = {\n  theme: { extend: {\n    colors: {\n      accent: '${TOKENS.color.brand.accent.$value}',\n      alert: '${TOKENS.color.brand.alert.$value}',\n${col}\n    },\n    borderRadius: {\n${r}\n    },\n    fontFamily: {\n      sans: ['Inter', 'system-ui', 'sans-serif'],\n      display: ['Archivo', 'Inter', 'system-ui', 'sans-serif']\n    }\n  } }\n};`;
+ const grp=(g,p)=>DS.sem[g].map(t=>"      '"+t.css.slice(p.length+1)+"': 'var(--"+t.css+")'").join(",\n");
+ const r=DS.dims.radius.map(t=>"      '"+t.n.split(".")[1]+"': 'var(--"+t.n.replace(/\./g,"-")+")'").join(",\n");
+ const sp=DS.dims.space.map(t=>"      '"+t.n.split(".")[1]+"': 'var(--"+t.n.replace(/\./g,"-")+")'").join(",\n");
+ return "// tailwind.config.js (use with the CSS variables above)\nmodule.exports = {\n  theme: { extend: {\n    backgroundColor: {\n"+grp("bg","bg")+"\n    },\n    textColor: {\n"+grp("fg","fg")+"\n    },\n    borderColor: {\n"+grp("border","border")+"\n    },\n    borderRadius: {\n"+r+"\n    },\n    spacing: {\n"+sp+"\n    },\n    fontFamily: {\n      sans: ['Inter', 'system-ui', 'sans-serif'],\n      display: ['Archivo', 'Inter', 'system-ui', 'sans-serif']\n    }\n  } }\n};";
 }
 render();$("#cssOut").textContent=css();$("#twOut").textContent=tw();
 $$("#themeSeg button").forEach(b=>{b.classList.toggle("on",b.dataset.m===ROOT.dataset.theme);b.onclick=()=>{localStorage.setItem("ds-theme",b.dataset.m);applyTheme(b.dataset.m);$$("#themeSeg button").forEach(x=>x.classList.toggle("on",x===b));render();}});
