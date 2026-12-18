@@ -192,6 +192,14 @@ function exFor(p){
   if(/^Home: Mobility/.test(t))return[["Stretching","Full body"],["Hip & Ankle Mobility","Hips"],["Foam Roller","Legs"]];
   return[];
 }
+const weekName=p=>{const t=p.type;
+  if(/^Run 2:/.test(t)&&/Marathon|Tune-Up|Fartlek|Interval|Tempo|Progression/i.test(t))return "Run 2: Quality run";
+  if(/^Run 3:/.test(t))return "Run 3: Long Run";
+  return t.replace(/ \(\d\d:\d\d\)$/,"");};
+const TRAIN=[["EASY RUNS","(less than 60% maximum effort)","During an easy run, you should feel relaxed. You should be breathing comfortably and capable of holding a conversation throughout the run. If you’re a new runner nothing may feel easy at first – slow down, walk if necessary and control your effort."],
+["STEADY RUNS","(60-70% maximum effort)","These are the bread and butter of your training - the ‘miles in the bank’. Steady runs build the base that is the foundation for the rest of your training. Conversations are still possible at this pace but only in shorter sentences."],
+["TEMPO RUNS","(70-80% maximum effort)","Running at tempo pace is great for improving your running economy. It’s a sustained cruise pace that requires concentration. You will find these runs slightly uncomfortable as you try to run faster, but they are worth it."],
+["LONG RUNS",null,"These are a real focus of the plan. They should be used to develop strength and endurance but also to practise your target marathon pace and control. Long runs are shown in both time and distance."]];
 const PLAN=build();
 const VALID=new Set(PLAN.map(p=>p.key));
 const MAXKM=54;
@@ -245,6 +253,7 @@ function App(){
   const [lastBk,setLastBk]=useState(init.lastBk||null);
   const [lastCal,setLastCal]=useState(init.lastCal||null);
   const [raceOpen,setRaceOpen]=useState(false);
+  const [trainOpen,setTrainOpen]=useState(false);
   const [calMsg,setCalMsg]=useState("");
   const goalSec=parseGoal(goalText)||16320;GOAL_SEC=goalSec;
   const [tab,setTab]=useState(1);
@@ -375,18 +384,27 @@ function App(){
           {rows.map((r,j)=>{
             const p=r.p,sk=!!p&&skipped(p);
             return <div key={(p?p.key:"e")+(r.ghost?"g":"")} className="flex items-center gap-2.5 py-3">
-              <div className="w-10">{j===0&&<div><Lbl>{day.dow}</Lbl><div className={"text-base font-bold "+(day.k===tk?"bg-accent rounded-md px-1 -ml-1 inline-block":"")}>{day.dnum}</div></div>}</div>
+              <div className="w-10">{j===0&&<div><Lbl>{day.dow}</Lbl><div className={"text-xl leading-6 font-bold "+(day.k===tk?"bg-accent rounded-md px-1 -ml-1 inline-block":"")}>{day.dnum}</div></div>}</div>
               {r.empty?<div className="flex-1 text-sm text-sub">Nothing scheduled</div>:r.ghost?<div className="flex-1 min-w-0 text-sub"><div className="text-sm font-semibold line-through">{p.type}</div><div className="text-xs mt-0.5">Moved to {p.label}</div></div>:<div className="flex-1 flex items-center gap-2.5 min-w-0">
-                <div className="flex-1 min-w-0" style={{opacity:sk?0.55:1}}><div className={"text-sm font-semibold leading-[18px] "+(sk?"line-through":"")}>{p.type}</div><div className="text-xs text-sub mt-0.5">{sk?"Skipped · "+p.km+" km":p.km?p.km+" km • "+(runInfo(p).range?"@ "+runInfo(p).range+"/km":"pace on the day"):p.loc}{p.moved?" · Moved from "+p.from:""}</div></div>
+                <div className="flex-1 min-w-0" style={{opacity:sk?0.55:1}}><div className={"text-sm font-semibold leading-[18px] "+(sk?"line-through":"")}>{weekName(p)}</div><div className="text-xs text-sub mt-0.5">{sk?"Skipped · "+p.km+" km":p.km?p.km+" km • "+(runInfo(p).range?"@ "+runInfo(p).range+"/km":"pace on the day"):p.loc.split(" → ").pop()}{p.moved?" · Moved from "+p.from:""}</div></div>
                 <button onClick={()=>openDetail(p.key)} className="relative h-8 px-3 shrink-0 rounded-full border border-ink text-xs font-semibold text-ink after:absolute after:-inset-2 after:content-['']">view</button>
                 <button aria-label="Toggle done" disabled={sk} onClick={()=>toggle(p.key)} className={"relative w-8 h-8 shrink-0 rounded-full border-2 border-ink flex items-center justify-center disabled:opacity-30 after:absolute after:-inset-1.5 after:content-[''] "+(done[p.key]?"bg-accent":"bg-white")}><Check on={done[p.key]} size={14}/></button>
               </div>}
             </div>})}
         </div>})}
     </Card>
+    <div className="bg-white rounded-card mb-3">
+      <button onClick={()=>setTrainOpen(o=>!o)} aria-expanded={trainOpen} className="w-full flex items-center gap-3 px-5 py-4 text-left">
+        <span className="display flex-1 min-w-0 text-2xl leading-[30px] tracking-tight">Different types of training run</span>
+        <span className="chev w-10 h-10 shrink-0 rounded-[20px] bg-paper flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{transform:trainOpen?"rotate(180deg)":"none",transition:"transform 300ms cubic-bezier(.16,1,.3,1)"}}><path d="M6 9l6 6 6-6"/></svg></span>
+      </button>
+      <div className="grid" style={{gridTemplateRows:trainOpen?"1fr":"0fr",visibility:trainOpen?"visible":"hidden",transition:"grid-template-rows 300ms cubic-bezier(.16,1,.3,1), visibility 300ms"}}><div className="overflow-hidden"><div className="flex flex-col gap-[14px] px-5 pb-5">
+        {TRAIN.map(t=><div key={t[0]} className="flex flex-col gap-[14px]"><div className="h-px bg-[#e5e6e1] dark:bg-white/10"/><div className="flex flex-col gap-3"><div className="flex flex-col gap-1"><p className="m-0 text-base font-bold leading-5 text-ink">{t[0]}</p>{t[1]&&<p className="m-0 text-[13px] leading-5 text-body">{t[1]}</p>}</div><p className="m-0 text-sm leading-[21px] text-body">{t[2]}</p></div></div>)}
+      </div></div></div>
+    </div>
     <Card><div className="display text-2xl leading-[30px] tracking-tight">Add this week to your calendar?</div>
       <div className="text-[13px] leading-5 text-body mt-2">Adds this week's runs and gym sessions at 08:00 with a reminder 1 hour before. Skips and moves are included.</div>
-      <button onClick={exportCal} className="w-full h-12 mt-3.5 rounded-full bg-accent text-ink font-bold text-sm">Add to Calendar</button>
+      <button onClick={exportCal} className="w-full h-12 mt-3.5 rounded-full bg-[#111215] text-white font-bold text-sm dark:ring-1 dark:ring-white/15">Add to calendar</button>
       {calMsg&&<div className="text-[13px] text-body mt-2">{calMsg}</div>}</Card>
   </div>);
 
@@ -530,7 +548,7 @@ function App(){
     ["History",on=>on?<g><circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M12 7v5l3 2" style={{stroke:"var(--pa)"}}/></g>:<g><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>]];
   return (<div className="relative mx-auto max-w-md h-full flex flex-col bg-paper overflow-hidden" style={{paddingTop:"env(safe-area-inset-top)"}}>
     <div className="px-5 pt-6 pb-1 flex items-center justify-between gap-3">
-      <div className="min-w-0"><h1 className="display text-[32px] leading-[38px] tracking-tight m-0">{["Overview","Weekly training plan","Full plan","History"][tab-1]}</h1>
+      <div className="min-w-0"><h1 className="display text-[32px] leading-[38px] tracking-tight m-0">{["Overview","Weekly plan","Full plan","History"][tab-1]}</h1>
         {tab===3&&<div className="flex items-center gap-2 mt-1.5 text-sm text-sub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="15" cy="4.5" r="2" fill="currentColor"/><path d="M8 21l3-6-2-2 3-4 3 2 3 1M11 15l3 2 1 4M9 9l-3 1"/></svg><span>Race: Sunday 25 April 2027</span></div>}</div>
       {tab===1&&<span className="shrink-0 whitespace-nowrap"><span className="inline-block rounded-full px-3 py-1.5 text-xs font-medium leading-4 bg-[#FDFFD3] text-[#111215]">{raceDays} days to go</span></span>}
     </div>
